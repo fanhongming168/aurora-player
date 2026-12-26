@@ -92,7 +92,8 @@ if (argv.has('--skip-package')) {
   // 直接用 node 执行 electron-builder 的 CLI：不经过 npm.cmd / shell（Node 22 在 Windows 上禁止无 shell 启动 .cmd）
   const ebCli = path.join(ROOT, 'node_modules', 'electron-builder', 'cli.js');
   if (!fs.existsSync(ebCli)) { fail('打包', '未找到 electron-builder，请先执行 npm ci'); process.exit(1); }
-  if (!run(process.execPath, [ebCli, '--win', 'nsis', '--x64'])) { fail('打包', 'electron-builder 返回非零'); process.exit(1); }
+  // --publish never：electron-builder 26 在 CI 环境下会自动尝试发布并因缺少 GH_TOKEN 失败（GitHub 实跑 run 51947058741 证实），显式关闭
+  if (!run(process.execPath, [ebCli, '--win', 'nsis', '--x64', '--publish', 'never'])) { fail('打包', 'electron-builder 返回非零'); process.exit(1); }
 }
 
 // ---------- 5. 校验产物与哈希 ----------

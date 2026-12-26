@@ -77,6 +77,8 @@ jobs:
       #   run: npm run release -- --no-e2e   # E2E 见 scripts/release.mjs 默认流程
 
       - name: Package NSIS installer (unsigned)
+        # npm run dist = electron-builder --win nsis --x64 --publish never
+        # --publish never 必需：electron-builder 26 在 CI 环境会隐式发布，因无 GH_TOKEN 在产物生成后报错退出
         run: npm run dist
         env:
           # 仅当 runner 访问 GitHub 较慢时使用镜像下载 NSIS 等构建工具（Electron 取自 node_modules/electron/dist）
