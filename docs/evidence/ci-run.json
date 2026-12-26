@@ -95,7 +95,52 @@
         "contents": ["dist/AuroraPlayer-Setup-1.0.0-win-x64.exe", "dist/INSTALLER_SHA256.txt"]
       },
       "log": "docs/evidence/ci-job-160611439407.log",
-      "notes": "artifact 的 zip 本体（130 MB）因本机到 GitHub 制品下载链路带宽仅约 13–35 KB/s 未下载复核，其 zip SHA-256 与大小取自 Actions 日志与 REST API 元数据；安装包 SHA-256 取自 Verify installer artifact 步骤输出。托管 runner 无桌面会话与本地合成片源，E2E、安装/卸载/性能基准不在 CI 中执行。"
+      "notes": "artifact 的 zip 本体（130 MB）因本机到 GitHub 制品下载链路带宽仅约 13–35 KB/s 未下载复核；其 zip SHA-256 与大小取自 Actions 日志与 REST API 元数据（artifact 对象的 digest 字段亦为 sha256:53228857…d407d，两处一致）；安装包 SHA-256 取自 Verify installer artifact 步骤输出。托管 runner 无桌面会话与本地合成片源，E2E、安装/卸载/性能基准不在 CI 中执行。"
+    },
+    {
+      "id": 51948414134,
+      "commit": "757dbaa8e8ba581880d3175974539fa6aae1842e",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-26T12:34:18Z",
+      "completedAt": "2026-12-26T12:35:48Z",
+      "job": { "id": 160614553807, "name": "test-and-package", "startedAt": "2026-12-26T12:34:21Z", "completedAt": "2026-12-26T12:35:48Z" },
+      "note": "文档与证据提交（.gitignore、README、docs/*、TEST_REPORT §6.8）触发；应用代码与 run 51947428601 相同，仅文档与证据文件变化。13 个步骤全部 success。",
+      "steps": [
+        { "name": "Set up job", "conclusion": "success" },
+        { "name": "Run actions/checkout@v4", "conclusion": "success" },
+        { "name": "Run actions/setup-node@v4", "conclusion": "success" },
+        { "name": "Install dependencies (locked)", "conclusion": "success" },
+        { "name": "Fetch mpv runtime (pinned, checksum-verified)", "conclusion": "success" },
+        { "name": "Syntax check", "conclusion": "success" },
+        { "name": "Unit tests", "conclusion": "success" },
+        { "name": "Package NSIS installer (unsigned)", "conclusion": "success" },
+        { "name": "Verify installer artifact", "conclusion": "success" },
+        { "name": "Run actions/upload-artifact@v4", "conclusion": "success" },
+        { "name": "Post Run actions/setup-node@v4", "conclusion": "success" },
+        { "name": "Post Run actions/checkout@v4", "conclusion": "success" },
+        { "name": "Complete job", "conclusion": "success" }
+      ],
+      "verifiedOutputs": {
+        "unitTests": { "tests": 12, "pass": 12, "fail": 0 },
+        "installer": {
+          "name": "AuroraPlayer-Setup-1.0.0-win-x64.exe",
+          "sizeBytes": 130434590,
+          "sha256": "f8da9434b68965b1e7ccdd5e45c7726c442f5f249ce87f98acb947b15e8925b6"
+        },
+        "appAsarSha256": "db5a3d7e38643dc545e5499f5c122e10db62a0b62c7c4a55c08a9ef651771531"
+      },
+      "artifact": {
+        "id": 17912296237,
+        "name": "AuroraPlayer-Setup-win-x64",
+        "sizeBytes": 130441047,
+        "zipSha256": "eaf67ab41c998f81d9870f1b26f44d958624b1356fb5f8dced33ae747c79bfcc",
+        "createdAt": "2026-12-26T12:35:44Z",
+        "expiresAt": "2027-01-09T12:35:41Z",
+        "apiDigest": "sha256:eaf67ab41c998f81d9870f1b26f44d958624b1356fb5f8dced33ae747c79bfcc"
+      },
+      "log": "docs/evidence/ci-job-160614553807.log"
     }
   ],
   "comparisonWithLocalDeliveryBuild3": {
