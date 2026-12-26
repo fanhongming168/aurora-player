@@ -1,0 +1,108 @@
+name: ci
+
+# Aurora Player 持续集成：依赖安装 → 取 mpv 运行时 → 语法检查 → 单元测试 → 打包（不签名）→ 校验产物。
+#
+# 说明：
+#   - 仓库不存放 vendor/mpv/mpv.exe（117 MB，超过 GitHub 单文件 100 MB 上限）与 node_modules / dist，
+#     因此 CI 在打包前从上游发布页下载固定版本的 mpv，并依次校验 7z 归档、mpv.exe、d3dcompiler_43.dll
+#     的 SHA-256，确保与本地交付所用二进制逐字节一致。
+#   - 端到端 E2E 需要桌面会话与本地合成片源（F:/AuroraPlayerData/samples、matrix），
+#     不在托管 runner 上执行；可在自托管 Windows runner 上取消注释 e2e 步骤。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+  MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+  MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+  D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+
+jobs:
+  test-and-package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (locked)
+        run: npm ci
+
+      - name: Fetch mpv runtime (pinned, checksum-verified)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'mpv-runtime.7z'
+          curl.exe -fsSL --retry 3 --retry-delay 5 -o $archive $env:MPV_RELEASE_URL
+          if ($LASTEXITCODE -ne 0) { throw 'mpv download failed' }
+          $archiveHash = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          Write-Output "mpv archive sha256=$archiveHash"
+          if ($archiveHash -ne $env:MPV_ARCHIVE_SHA256) { throw "mpv archive SHA-256 mismatch: $archiveHash" }
+          $sevenZip = Join-Path ${env:ProgramFiles} '7-Zip\7z.exe'
+          if (-not (Test-Path -LiteralPath $sevenZip)) { $sevenZip = '7z.exe' }
+          New-Item -ItemType Directory -Force vendor/mpv | Out-Null
+          & $sevenZip x -y '-ovendor/mpv' $archive | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw '7z extract failed' }
+          $mpv = (Get-FileHash -Algorithm SHA256 'vendor/mpv/mpv.exe').Hash.ToLower()
+          $d3d = (Get-FileHash -Algorithm SHA256 'vendor/mpv/d3dcompiler_43.dll').Hash.ToLower()
+          Write-Output "mpv.exe sha256=$mpv"
+          Write-Output "d3dcompiler_43.dll sha256=$d3d"
+          if ($mpv -ne $env:MPV_EXE_SHA256) { throw "vendor mpv.exe mismatch: $mpv" }
+          if ($d3d -ne $env:D3DCOMPILER_SHA256) { throw "d3dcompiler_43.dll mismatch: $d3d" }
+
+      - name: Syntax check
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem -Recurse -Include *.js,*.mjs -Path src,tests,scripts | ForEach-Object {
+            node --check $_.FullName
+            if ($LASTEXITCODE -ne 0) { $bad++ }
+          }
+          if ($bad -gt 0) { exit 1 }
+
+      - name: Unit tests
+        run: npm test
+
+      # - name: End-to-end (self-hosted runner with desktop session and samples)
+      #   run: npm run release -- --no-e2e   # E2E 见 scripts/release.mjs 默认流程
+
+      - name: Package NSIS installer (unsigned)
+        run: npm run dist
+        env:
+          # 仅当 runner 访问 GitHub 较慢时使用镜像下载 NSIS 等构建工具（Electron 取自 node_modules/electron/dist）
+          ELECTRON_BUILDER_BINARIES_MIRROR: https://registry.npmmirror.com/-/binary/electron-builder-binaries/
+
+      - name: Verify installer artifact
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Get-ChildItem dist/AuroraPlayer-Setup-*-win-x64.exe | Select-Object -First 1
+          if (-not $exe) { throw 'installer not found' }
+          $h = (Get-FileHash -Algorithm SHA256 $exe.FullName).Hash.ToLower()
+          $size = $exe.Length
+          Write-Output "artifact=$($exe.Name) size=$size sha256=$h"
+          if ($size -lt 100MB) { throw "installer too small: $size" }
+          $unpackedMpv = (Get-FileHash -Algorithm SHA256 'dist/win-unpacked/resources/mpv/mpv.exe').Hash.ToLower()
+          if ($unpackedMpv -ne $env:MPV_EXE_SHA256) { throw "packaged mpv.exe mismatch: $unpackedMpv" }
+          $asar = (Get-FileHash -Algorithm SHA256 'dist/win-unpacked/resources/app.asar').Hash.ToLower()
+          Write-Output "app.asar sha256=$asar"
+          "installer_sha256=$h" | Out-File -FilePath dist/INSTALLER_SHA256.txt -Encoding ascii
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AuroraPlayer-Setup-win-x64
+          path: |
+            dist/AuroraPlayer-Setup-*-win-x64.exe
+            dist/INSTALLER_SHA256.txt
+          if-no-files-found: error
+          retention-days: 14

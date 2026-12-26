@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>Aurora Player 极光播放器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark accent-cyan">
+<div id="app">
+  <header id="titlebar">
+    <div class="brand" id="brand">
+      <img src="../../assets/icon-256.png" alt="Aurora Player" class="brand-logo">
+      <div class="brand-word"><span class="brand-a">AURORA</span><span class="brand-b">PLAYER</span></div>
+    </div>
+    <button class="icon-btn side-toggle" id="btn-side" title="折叠/展开侧栏" aria-label="Toggle sidebar" data-icon="panel"></button>
+    <div id="drag-region"></div>
+    <div id="now-title" class="now-title"></div>
+    <div class="title-actions">
+      <button class="icon-btn" id="btn-open-file" data-icon="filePlus" data-i18n-title="tip.openFile" aria-label="Open file"></button>
+      <button class="icon-btn" id="btn-open-folder" data-icon="folderOpen" data-i18n-title="tip.openFolder" aria-label="Open folder"></button>
+      <button class="icon-btn" id="btn-top" data-icon="pin" data-i18n-title="tip.alwaysOnTop" aria-label="Always on top"></button>
+      <button class="icon-btn" id="btn-mini" data-icon="mini" data-i18n-title="tip.mini" aria-label="Mini player"></button>
+      <button class="icon-btn" id="btn-theme" data-icon="moon" data-i18n-title="tip.theme" aria-label="Theme"></button>
+      <button class="icon-btn" id="btn-shortcuts" data-icon="keyboard" data-i18n-title="tip.shortcuts" aria-label="Shortcuts"></button>
+      <button class="icon-btn" id="btn-settings" data-icon="settings" data-i18n-title="tip.settings" aria-label="Settings"></button>
+      <div class="win-btns">
+        <button class="win-btn" id="btn-min" aria-label="Minimize" data-icon="min"></button>
+        <button class="win-btn" id="btn-max" aria-label="Maximize" data-icon="max"></button>
+        <button class="win-btn close" id="btn-close" aria-label="Close" data-icon="close"></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="workspace">
+    <aside id="sidebar">
+      <div class="side-tabs" role="tablist">
+        <button class="tab active" data-view="library" data-i18n="tab.library" role="tab">媒体库</button>
+        <button class="tab" data-view="queue" role="tab"><span data-i18n="tab.queue">播放队列</span><span class="badge" id="queue-count">0</span></button>
+        <button class="tab" data-view="recent" data-i18n="tab.recent" role="tab">最近播放</button>
+      </div>
+
+      <div class="side-tools" id="tools-library">
+        <div class="search-row">
+          <div class="search-box"><span class="search-ico" data-icon="search"></span><input id="lib-search" type="text" data-i18n-placeholder="lib.search" placeholder="搜索媒体库…" spellcheck="false"></div>
+          <button class="btn ghost small" id="lib-add-folder" data-icon="plus" data-i18n-title="tip.addFolder" title="添加文件夹"></button>
+        </div>
+        <div class="chips" id="lib-folders"></div>
+        <div class="lib-meta">
+          <div class="kind-chips">
+            <button class="chip active" data-kind="">全部</button>
+            <button class="chip" data-kind="video" data-i18n="lib.video">视频</button>
+            <button class="chip" data-kind="audio" data-i18n="lib.audio">音频</button>
+          </div>
+        </div>
+        <div class="lib-meta">
+          <select id="lib-sort" class="select slim" data-i18n-title="lib.sort">
+            <option value="title" data-i18n="sort.title">按名称</option>
+            <option value="mtime" data-i18n="sort.mtime">按修改时间</option>
+            <option value="size" data-i18n="sort.size">按大小</option>
+            <option value="duration" data-i18n="sort.duration">按时长</option>
+            <option value="resolution" data-i18n="sort.resolution">按分辨率</option>
+            <option value="added" data-i18n="sort.added">按添加时间</option>
+          </select>
+          <button class="icon-btn tiny" id="lib-order" data-icon="sortDir" data-i18n-title="tip.sortDir"></button>
+          <button class="icon-btn tiny" id="lib-refresh" data-icon="refresh" data-i18n-title="tip.rescan"></button>
+          <span class="lib-stats" id="lib-stats"></span>
+        </div>
+      </div>
+
+      <div class="side-tools hidden" id="tools-queue">
+        <div class="queue-tools">
+          <button class="btn ghost small" id="queue-shuffle" data-icon="shuffle" data-i18n-title="tip.shuffleToggle" title="随机播放"></button>
+          <button class="btn ghost small" id="queue-repeat" data-icon="repeat" data-i18n-title="tip.repeatToggle" title="重复模式"></button>
+          <select id="queue-repeat-select" class="select slim" data-i18n-title="playback.repeatMode">
+            <option value="off" data-i18n="repeat.off">不循环</option>
+            <option value="all" data-i18n="repeat.all">列表循环</option>
+            <option value="one" data-i18n="repeat.one">单曲循环</option>
+          </select>
+          <span class="flex1"></span>
+          <button class="btn ghost small" id="queue-clear" data-icon="trash" data-i18n-title="tip.clearQueue"></button>
+        </div>
+      </div>
+
+      <div class="side-tools hidden" id="tools-recent">
+        <button class="btn ghost small" id="recent-clear" data-icon="trash" data-i18n="recent.clear">清空最近播放</button>
+      </div>
+
+      <div id="side-list" class="side-list" tabindex="0"></div>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+
+    <main id="stage">
+      <div id="video-hole">
+        <div id="empty-state">
+          <div class="hero">
+            <div class="hero-glow"></div>
+            <img class="hero-logo" src="../../assets/icon-256.png" alt="">
+            <h1><span class="grad">AURORA</span> PLAYER</h1>
+            <p class="hero-sub" data-i18n="empty.sub">本地优先 · 硬解加速 · 私人影院</p>
+            <p class="hero-desc" data-i18n="empty.desc">把视频或文件夹拖到这里，或从媒体库选择文件开始播放。</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="hero-open-file" data-icon="play" data-i18n="empty.openFile">打开文件</button>
+              <button class="btn" id="hero-open-folder" data-icon="folderOpen" data-i18n="empty.openFolder">打开文件夹</button>
+              <button class="btn ghost" id="hero-open-url" data-icon="link" data-i18n="empty.openUrl">打开网络流</button>
+              <button class="btn ghost" id="hero-add-lib" data-icon="library" data-i18n="empty.addLibrary">添加媒体库</button>
+            </div>
+            <div class="guide-cards">
+              <div class="guide-card"><div class="gc-num">01</div><div><b data-i18n="guide.1t">拖放即播</b><p data-i18n="guide.1d">支持 MP4 / MKV / HEVC / AV1 / WebM / HLS 等，多文件拖入自动排队</p></div></div>
+              <div class="guide-card"><div class="gc-num">02</div><div><b data-i18n="guide.2t">字幕与音轨</b><p data-i18n="guide.2d">同名字幕自动加载，ASS 样式、内封字幕与多音轨随时切换</p></div></div>
+              <div class="guide-card"><div class="gc-num">03</div><div><b data-i18n="guide.3t">全键盘操作</b><p data-i18n="guide.3d">空格播放 / 方向键快进 / F 全屏 / F1 查看全部快捷键</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div id="loading-overlay" class="hidden"><div class="spinner"></div><span data-i18n="loading">正在打开…</span></div>
+        <div id="drop-overlay" class="hidden"><div class="drop-box"><div class="drop-ico" data-icon="drop"></div><b data-i18n="drop.title">松开即可播放</b><span data-i18n="drop.sub">视频、音频、M3U 播放列表或文件夹</span></div></div>
+        <div id="osd" class="osd hidden"></div>
+        <div id="error-card" class="hidden">
+          <div class="err-ico" data-icon="alert"></div>
+          <div class="err-body"><b data-i18n="error.title">无法播放</b><p id="error-msg"></p></div>
+          <div class="err-actions"><button class="btn small primary" id="err-retry" data-i18n="error.retry">重试</button><button class="btn small" id="err-log" data-i18n="error.log">查看日志</button></div>
+        </div>
+        <div id="click-layer" class="hidden"></div>
+      </div>
+
+      <footer id="dock">
+        <div id="progress-wrap">
+          <div id="progress-track" role="slider" aria-label="Seek" tabindex="0">
+            <div id="progress-buffer"></div>
+            <div id="progress-fill"></div>
+            <div id="ab-marker" class="hidden"></div>
+            <div id="chapter-marks"></div>
+            <div id="progress-thumb"></div>
+          </div>
+          <div id="seek-tip" class="hidden"></div>
+        </div>
+        <div class="dock-row">
+          <div class="dock-left">
+            <div class="timecode"><span id="t-cur">00:00</span><span class="sep">/</span><span id="t-dur">00:00</span></div>
+            <div id="chapter-title" class="chapter-title"></div>
+          </div>
+          <div class="dock-center">
+            <button class="icon-btn" id="btn-prev" data-icon="prev" data-i18n-title="tip.prev" title="上一项"></button>
+            <button class="icon-btn" id="btn-back" data-icon="back" data-i18n-title="tip.back" title="快退"></button>
+            <button class="play-btn" id="btn-play" data-icon="play" data-i18n-title="tip.play" aria-label="Play/Pause"></button>
+            <button class="icon-btn" id="btn-fwd" data-icon="fwd" data-i18n-title="tip.fwd" title="快进"></button>
+            <button class="icon-btn" id="btn-next" data-icon="next" data-i18n-title="tip.next" title="下一项"></button>
+          </div>
+          <div class="dock-right">
+            <button class="pill-btn" id="btn-speed" data-i18n-title="tip.speed" title="倍速">1.0×</button>
+            <button class="toggle-btn" id="btn-ab" data-i18n-title="tip.ab" title="A-B 循环">A-B</button>
+            <button class="icon-btn" id="btn-audio" data-icon="audio" data-i18n-title="tip.audioTrack" title="音轨与音频"></button>
+            <button class="icon-btn" id="btn-sub" data-icon="subtitles" data-i18n-title="tip.subtitle" title="字幕"></button>
+            <div class="volume-wrap">
+              <button class="icon-btn" id="btn-mute" data-icon="volume" data-i18n-title="tip.mute" title="静音"></button>
+              <input id="vol-slider" class="vol-slider" type="range" min="0" max="130" step="1" value="80" aria-label="Volume">
+              <span id="vol-label" class="vol-label">80</span>
+            </div>
+            <button class="icon-btn" id="btn-shot" data-icon="camera" data-i18n-title="tip.screenshot" title="截图"></button>
+            <button class="icon-btn" id="btn-video" data-icon="video" data-i18n-title="tip.pictureMenu" title="画面设置"></button>
+            <button class="icon-btn" id="btn-info" data-icon="info" data-i18n-title="tip.info" title="播放信息"></button>
+            <button class="icon-btn" id="btn-fs" data-icon="fullscreen" data-i18n-title="tip.fullscreen" title="全屏"></button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <aside id="infopanel">
+      <div class="info-head"><span data-i18n="info.title">播放信息</span><button class="icon-btn tiny" id="info-close" data-icon="close"></button></div>
+      <div class="info-scroll" id="info-body"></div>
+    </aside>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="modal-root"></div>
+  <input type="file" id="file-picker" class="hidden" multiple accept="video/*,audio/*,.mkv,.flv,.ts,.m2ts,.rmvb,.m3u,.m3u8">
+</div>
+<script src="icons.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

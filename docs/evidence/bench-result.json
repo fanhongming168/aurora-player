@@ -1,0 +1,285 @@
+{
+  "startedAt": "2026-12-26T08:45:49.094Z",
+  "mode": "dev(electron F:\\AuroraPlayer\\node_modules\\electron\\dist\\electron.exe)",
+  "host": {
+    "os": "win32 10.0.26100",
+    "cpus": "Intel(R) Core(TM) i3-10100 CPU @ 3.60GHz",
+    "cores": 8,
+    "memGB": 15.9
+  },
+  "results": {
+    "coldStart": [
+      {
+        "toTargetMs": 315,
+        "toInteractiveMs": 693
+      },
+      {
+        "toTargetMs": 403,
+        "toInteractiveMs": 816
+      },
+      {
+        "toTargetMs": 313,
+        "toInteractiveMs": 688
+      }
+    ],
+    "openToFirstFrame": [
+      {
+        "toInteractiveMs": 786,
+        "toFirstFrameMs": 1484
+      },
+      {
+        "toInteractiveMs": 717,
+        "toFirstFrameMs": 1435
+      },
+      {
+        "toInteractiveMs": 668,
+        "toFirstFrameMs": 1311
+      }
+    ],
+    "seek": {
+      "samples": [
+        {
+          "target": 150,
+          "ms": 32,
+          "ok": true
+        },
+        {
+          "target": 12,
+          "ms": 32,
+          "ok": true
+        },
+        {
+          "target": 171,
+          "ms": 20,
+          "ok": true
+        },
+        {
+          "target": 35,
+          "ms": 12,
+          "ok": true
+        },
+        {
+          "target": 95,
+          "ms": 9,
+          "ok": true
+        },
+        {
+          "target": 8,
+          "ms": 19,
+          "ok": true
+        },
+        {
+          "target": 128,
+          "ms": 10,
+          "ok": true
+        },
+        {
+          "target": 60,
+          "ms": 32,
+          "ok": true
+        }
+      ],
+      "medianMs": 20,
+      "maxMs": 32
+    },
+    "uiOps": {
+      "ipcRoundTrip20Ms": [
+        0.6,
+        0.5,
+        0.7,
+        0.5,
+        0.6,
+        0.5,
+        0.6,
+        0.5,
+        0.7,
+        0.5,
+        0.4,
+        0.4,
+        0.5,
+        0.5,
+        0.5,
+        0.7,
+        0.6,
+        0.4,
+        0.5,
+        0.4
+      ],
+      "medianMs": 0.5,
+      "p95Ms": 0.7,
+      "clickToPauseMs": 1.3,
+      "clickOk": true
+    },
+    "cpu": {
+      "windowSec": 10,
+      "cores": 8,
+      "playing": {
+        "pct": 2.813,
+        "deltaSec": 2.25,
+        "procs": [
+          {
+            "name": "electron",
+            "id": 13680,
+            "d": 0.172
+          },
+          {
+            "name": "electron",
+            "id": 18204,
+            "d": 0
+          },
+          {
+            "name": "electron",
+            "id": 19560,
+            "d": 0.922
+          },
+          {
+            "name": "electron",
+            "id": 21436,
+            "d": 0.5
+          },
+          {
+            "name": "mpv",
+            "id": 16884,
+            "d": 0.656
+          }
+        ]
+      },
+      "pausedVisible": {
+        "pct": 0.02,
+        "deltaSec": 0.016,
+        "procs": [
+          {
+            "name": "electron",
+            "id": 13680,
+            "d": 0
+          },
+          {
+            "name": "electron",
+            "id": 18204,
+            "d": 0
+          },
+          {
+            "name": "electron",
+            "id": 19560,
+            "d": 0
+          },
+          {
+            "name": "electron",
+            "id": 21436,
+            "d": 0.016
+          },
+          {
+            "name": "mpv",
+            "id": 16884,
+            "d": 0
+          }
+        ]
+      },
+      "minimizedPaused": {
+        "pct": 0.04,
+        "deltaSec": 0.032,
+        "procs": [
+          {
+            "name": "electron",
+            "id": 13680,
+            "d": 0
+          },
+          {
+            "name": "electron",
+            "id": 18204,
+            "d": 0
+          },
+          {
+            "name": "electron",
+            "id": 19560,
+            "d": 0.016
+          },
+          {
+            "name": "electron",
+            "id": 21436,
+            "d": 0
+          },
+          {
+            "name": "mpv",
+            "id": 16884,
+            "d": 0.016
+          }
+        ]
+      }
+    },
+    "soak4k": {
+      "hevc10": {
+        "file": "F:/AuroraPlayerData/matrix/bench_4k60_hevc10.mp4",
+        "wallSec": 600.2,
+        "samples": 297,
+        "sampleErrors": 0,
+        "hwdecCurrent": "d3d11va",
+        "pixelformat": "d3d11",
+        "w": 3840,
+        "h": 2160,
+        "containerFps": 60,
+        "displayFps": 100.003,
+        "avgEstimatedFps": 60,
+        "minEstimatedFps": 60,
+        "decoderDrop": 0,
+        "voDrop": 0,
+        "frameDropProp": 0,
+        "mistimedDelta": 0,
+        "estRenderedFrames": 36015,
+        "dropRatioPct": 0,
+        "avsyncMaxSec": 0,
+        "avsyncAvgSec": 0,
+        "coreIdleAtEnd": false,
+        "mediaTimeAtEnd": 19.166667,
+        "startedAt": "2026-12-26T08:45:49.094Z"
+      },
+      "av1": {
+        "file": "F:/AuroraPlayerData/matrix/bench_4k60_av1.mp4",
+        "wallSec": 601.6,
+        "samples": 297,
+        "sampleErrors": 0,
+        "hwdecCurrent": "no",
+        "pixelformat": "yuv420p10",
+        "w": 3840,
+        "h": 2160,
+        "containerFps": 60,
+        "displayFps": 100.003,
+        "avgEstimatedFps": 60,
+        "minEstimatedFps": 60,
+        "decoderDrop": 0,
+        "voDrop": 0,
+        "frameDropProp": 0,
+        "mistimedDelta": 0,
+        "estRenderedFrames": 36094,
+        "dropRatioPct": 0,
+        "avsyncMaxSec": 0,
+        "avsyncAvgSec": 0,
+        "coreIdleAtEnd": false,
+        "mediaTimeAtEnd": 4.4,
+        "startedAt": "2026-12-26T08:45:49.094Z"
+      }
+    },
+    "loopSoak": {
+      "file": "F:/AuroraPlayerData/matrix/bench_1080p30_h264.mp4",
+      "durationSec": 180,
+      "wallSec": 602.2,
+      "loopsCompleted": 3,
+      "loopsByMediaTime": 0,
+      "sampleCount": 200,
+      "sampleErrors": 0,
+      "startMediaTime": 3.833333,
+      "lastMediaTime": 66,
+      "lastProgressAgoSec": 2.7,
+      "decDrop": 0,
+      "voDrop": 0,
+      "rttMedianMs": 0.3,
+      "rttMaxMs": 0.7,
+      "workingSetMBStart": 656.3,
+      "workingSetMBEnd": 655.7,
+      "recentErrorLinesInLog": "0",
+      "notes": "播放 1080p30 H.264 文件并循环（loop-file=inf），静音；用于代替无法在本次交付窗口内跑满的 24 小时连续播放。",
+      "samplesFile": "F:/AuroraPlayerData/bench/bench-result-loop-samples.json"
+    }
+  },
+  "finishedAt": "2026-12-26T09:17:16.966Z"
+}

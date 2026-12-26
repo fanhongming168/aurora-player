@@ -1,0 +1,292 @@
+{
+  "at": "2026-12-26T10:42:07.794Z",
+  "pass": 57,
+  "total": 57,
+  "results": [
+    {
+      "name": "UI-01 首启空态：引导页、控制坞、标题栏与信息面板存在",
+      "pass": true,
+      "detail": "schema=34 控件=11 引导卡=3 title=Aurora Player 极光播放器"
+    },
+    {
+      "name": "ERR-01 打开不存在的文件：给出通俗中文说明且应用不崩溃",
+      "pass": true,
+      "detail": "文件不存在或已被移动/删除：no_such_file_9527.mp4"
+    },
+    {
+      "name": "ERR-02 零字节文件：提示文件大小为 0 字节",
+      "pass": true,
+      "detail": "文件大小为 0 字节，可能已损坏：zero_byte.mp4"
+    },
+    {
+      "name": "ERR-03 损坏头部文件：提示可能已损坏但不崩溃",
+      "pass": true,
+      "detail": "无法播放该文件：可能已损坏、被移除、无访问权限，或包含当前解码引擎不支持的编码。"
+    },
+    {
+      "name": "ERR-04 假扩展名（纯文本改名 .mkv）：优雅报错",
+      "pass": true,
+      "detail": "无法播放该文件：可能已损坏、被移除、无访问权限，或包含当前解码引擎不支持的编码。"
+    },
+    {
+      "name": "ERR-05 非法 URL 被拒绝",
+      "pass": true,
+      "detail": "请输入合法的 http(s) 地址"
+    },
+    {
+      "name": "PLAY-01 打开 H.264/AAC 样例：加载成功、时长正确、硬解生效",
+      "pass": true,
+      "detail": "首帧耗时≈339ms hwdec=d3d11va dur=12s 外挂字幕=demo_h264_aac.zh-Hans.ass:utf-8|demo_h264_aac.zh.srt:gb18030|demo_h264_aac.srt:utf-8|demo_h264_aac.vtt:utf-8"
+    },
+    {
+      "name": "PLAY-02 播放时间前进（1.2s 后进度增加）",
+      "pass": true,
+      "detail": "Δt=1.2s"
+    },
+    {
+      "name": "PLAY-03 信息面板显示实际解码方式与视频参数",
+      "pass": true,
+      "detail": "文件 文件 demo_h264_aac.mp4 路径 F:\\AuroraPlayerData\\samples\\demo_h264_aac.mp4 封装格式 mov,mp4,m4a,3gp,3g2,mj2 文件大小 4.2 MB 时长 00:12 视频 编码 H.264 / AVC / MPEG-4 "
+    },
+    {
+      "name": "CTL-01 暂停后时间冻结，继续后恢复",
+      "pass": true,
+      "detail": "暂停期间Δt=0s 继续后Δt=0.6s"
+    },
+    {
+      "name": "CTL-02 逐帧前进：暂停时单步推进约 1 帧",
+      "pass": true,
+      "detail": "3 帧推进 Δt=0.133s fps=30"
+    },
+    {
+      "name": "SEEK-01 绝对跳转到 6s 并继续播放",
+      "pass": true,
+      "detail": "time=6.666667"
+    },
+    {
+      "name": "SEEK-02 相对跳转 -2s",
+      "pass": true,
+      "detail": "6.67s → 5.30s（约 -2s 并继续播放 0.8s）"
+    },
+    {
+      "name": "SEEK-03 跳转到结尾附近再回到 1s",
+      "pass": true,
+      "detail": "尾段=11.766667 回到=1.766667"
+    },
+    {
+      "name": "VOL-01 音量设置与静音切换",
+      "pass": true,
+      "detail": "volume=35 mute=true→false"
+    },
+    {
+      "name": "SPD-01 2× 倍速播放（mpv 默认开启保音调）与范围钳制",
+      "pass": true,
+      "detail": "2×时1.2s内推进2.5s；请求99→4；audio-pitch-correction=true"
+    },
+    {
+      "name": "SPD-02 0.25× 慢放",
+      "pass": true,
+      "detail": "0.25×时1.2s内推进0.3s"
+    },
+    {
+      "name": "AB-01 A-B 循环：到达 B 点自动回到 A 点",
+      "pass": true,
+      "detail": "A=1.67 B=4.27 区间=[1.67,4.23] 已清除=true"
+    },
+    {
+      "name": "SUB-01 自动发现 3 个外挂字幕并默认选中中文轨",
+      "pass": true,
+      "detail": "sid=1(zh-hans) 外挂字幕=demo_h264_aac.zh-Hans.ass:utf-8:undefined | demo_h264_aac.zh.srt:gb18030:undefined | demo_h264_aac.srt:utf-8:undefined | demo_h264_aac.vtt:utf-8:undefined"
+    },
+    {
+      "name": "SUB-02 字幕延迟 ±100ms 并写回设置",
+      "pass": true,
+      "detail": "delay=0.5s→设置500ms→-0.2s→0s"
+    },
+    {
+      "name": "SUB-03 字号/颜色/描边/位置设置即时作用于渲染",
+      "pass": true,
+      "detail": "{\"size\":66,\"color\":\"#FFFFE27A\",\"border\":3.5,\"pos\":85}"
+    },
+    {
+      "name": "SUB-04 关闭字幕轨 / 重新选中 / 临时加载 VTT 字幕",
+      "pass": true,
+      "detail": "关闭后 sid=false 重选 sid=1(原 1) 轨道数 4→5"
+    },
+    {
+      "name": "VID-01 旋转 90° / 复位 / 缩放 / 翻转 / 比例",
+      "pass": true,
+      "detail": "rotate=90→0 zoom=0.1 vf=hflip→∅ aspect=1.778"
+    },
+    {
+      "name": "VID-02 亮度/对比度/饱和度/伽马设置生效并恢复",
+      "pass": true,
+      "detail": "{\"b\":12,\"c\":-8,\"s\":15,\"g\":5}"
+    },
+    {
+      "name": "VID-03 反交错开关（YADIF 滤镜）与色调映射选项可设置",
+      "pass": true,
+      "detail": "开启时 vf=yadif，关闭后 vf=∅；tone-mapping=hable"
+    },
+    {
+      "name": "VID-04 硬解开关切换：关闭→软解，自动→硬解（下次打开生效）",
+      "pass": true,
+      "detail": "关闭硬解→no(yuv420p) 自动→d3d11va"
+    },
+    {
+      "name": "VID-05 画面裁剪（居中按比例计算矩形 + 清除）与“填充”模式（panscan）",
+      "pass": true,
+      "detail": "1:1→720x720+280+0 21:9→1280x548+0+86 应用后=720x720+280+0 非法参数被拒=true 清除后=\"\" panscan=1 信息面板同步=true 菜单含填充=true/裁剪=true"
+    },
+    {
+      "name": "SHOT-01 截图：PNG、按影片名+日期+时间码命名、连续两次不覆盖",
+      "pass": true,
+      "detail": "demo_h264_aac_20261226-184048-467_00-00-03.png (656601 字节, 主进程回报 size=656601, PNG签名=true) / demo_h264_aac_20261226-184048-789_00-00-03.png (643957 字节, 回报=643957) 断言=[name1:true name2:true 不重名:true 大小:true 签名:true 主进程回报:true]"
+    },
+    {
+      "name": "SHOT-02 截图格式切换为 JPG 后输出 .jpg",
+      "pass": true,
+      "detail": "demo_h264_aac_20261226-184049-721_00-00-04.jpg"
+    },
+    {
+      "name": "WIN-01 全屏进入与退出",
+      "pass": true,
+      "detail": "全屏时视频孔洞=1920x1080（窗口 1920x1080）"
+    },
+    {
+      "name": "WIN-02 窗口置顶开关",
+      "pass": true,
+      "detail": "置顶 true→false"
+    },
+    {
+      "name": "WIN-03 迷你窗口（520×320）进入与恢复",
+      "pass": true,
+      "detail": "迷你 520x320 → 恢复 1180x720"
+    },
+    {
+      "name": "WIN-04 最小窗口尺寸限制（960×600）",
+      "pass": true,
+      "detail": "尝试 600×380 → 实际 960×600"
+    },
+    {
+      "name": "WIN-05 窗口位置与大小写入 window.json",
+      "pass": true,
+      "detail": "window.json 1180x720 @(260,110)"
+    },
+    {
+      "name": "UI-02 浅色主题 / 紫色强调色 / 英文界面即时切换",
+      "pass": true,
+      "detail": "en 时按钮提示=\"Settings (Ctrl+,)\""
+    },
+    {
+      "name": "UI-03 减少动画开关与 40px 点击区检查",
+      "pass": true,
+      "detail": "标题栏与控制坞按钮均 ≥40px"
+    },
+    {
+      "name": "CFG-01 设置面板：34 项、搜索“硬解”命中、分类过滤",
+      "pass": true,
+      "detail": "共34项 搜索“硬解”→硬件解码 音频分类5项"
+    },
+    {
+      "name": "CFG-02 设置修改写回 config.json，重置恢复默认",
+      "pass": true,
+      "detail": "修改后 seekStep=30 vol=65；重置后 10/80（config.json 已原子写回）"
+    },
+    {
+      "name": "CFG-03 快捷键 / 关于 / 错误日志 / 打开链接 模态",
+      "pass": true,
+      "detail": "快捷键条目=33 关于含版本=true 日志模态=true URL 对话框=true 关闭=true"
+    },
+    {
+      "name": "DIAG-01 崩溃转储清单与诊断信息导出（仅本地、限数据目录、不含上传）",
+      "pass": true,
+      "detail": "导出=F:\\AuroraPlayerData\\tmp\\diag-e2e.txt（39415 字符）崩溃目录=F:\\AuroraPlayerData\\crash 现有转储/附件=0 越界路径被拒=true 关于页按钮=“导出诊断信息”"
+    },
+    {
+      "name": "KEY-01 空格暂停/继续、→ 快进、M 静音（真实键盘事件）",
+      "pass": true,
+      "detail": "Space: 播放→true→false；→: 1.3s→12.0s；M: true→false"
+    },
+    {
+      "name": "AUD-01 多音轨 MKV：识别 2 条音轨（中文/English）、内封字幕并可切换",
+      "pass": true,
+      "detail": "音轨=1:中文 440Hz:aac | 2:English 880Hz:ac3 切换 1→2→1；内封字幕=1:简体中文:emb,2:English:emb"
+    },
+    {
+      "name": "AUD-02 音频设备列表、音频延迟、均衡器/音量统一/夜间模式滤波链",
+      "pass": true,
+      "detail": "设备4个(其一: auto) 输出=wasapi/auto 延迟=0.12s→设置120ms；AF 链: 音量统一=dynaudnorm 夜间=acompressor 均衡器=lavfi… 关闭后=\"\""
+    },
+    {
+      "name": "QUE-01 多文件入队、下一项/上一项、拖拽排序、键盘排序（保持当前播放项不中断）",
+      "pass": true,
+      "detail": "拖拽: h264_aac.mp4>h264_aac.mov>hevc_aac.mkv>mpeg2_ac3.mpg>audio_flac.flac ⇒ h264_aac.mov>hevc_aac.mkv>mpeg2_ac3.mpg>h264_aac.mp4>audio_flac.flac；Alt+↓ 后 h264_aac.mov>hevc_aac.mkv>mpeg2_ac3.mpg>audio_flac.flac>h264_aac.mp4"
+    },
+    {
+      "name": "QUE-02 重复模式（列表/单曲/关闭）与随机播放切换",
+      "pass": true,
+      "detail": "repeat off→all→one→off；shuffle false→true→false"
+    },
+    {
+      "name": "QUE-03 播完自动播放下一项",
+      "pass": true,
+      "detail": "h264_aac.mp4 播完 → h264_aac.mov（qIndex=1）"
+    },
+    {
+      "name": "QUE-04 单曲循环：播完从头重播同一项",
+      "pass": true,
+      "detail": "mode=one 重播后 time=1.57s"
+    },
+    {
+      "name": "QUE-05 停止播放返回空态",
+      "pass": true,
+      "detail": "no-media=true 引导页可见=true"
+    },
+    {
+      "name": "LIB-01 添加媒体文件夹并扫描（带进度事件）",
+      "pass": true,
+      "detail": "文件夹=samples | matrix 进度事件=4 列表=30 统计 total=30 videos=25 audios=5"
+    },
+    {
+      "name": "LIB-02 搜索框过滤 / 类型过滤 / 排序（通过界面输入）",
+      "pass": true,
+      "detail": "搜索 hevc→bench_4k60_hevc10,hevc_aac,hevc_hlg_hlg,hevc_main10_hdr10；音频→5项；视频→25项；按大小降序=true"
+    },
+    {
+      "name": "LIB-03 双击媒体库条目加入队列并播放",
+      "pass": true,
+      "detail": "双击“audio_aac” → 正在播放 audio_aac.m4a"
+    },
+    {
+      "name": "LIB-04 最近播放记录、清空最近、清除单个文件进度",
+      "pass": true,
+      "detail": "最近播放=audio_aac.m4a,h264_aac.mov,h264_aac.mp4 清空前6行→清空后0行"
+    },
+    {
+      "name": "LIB-05 万条媒体库：首屏加载与滚动分块（DOM 行数受控）",
+      "pass": true,
+      "detail": "总数=10030 初始DOM行=120 → 滚到底懒加载至 440 行（DOM=440） → 再滚加载至 600 行（DOM=600）"
+    },
+    {
+      "name": "LIB-06 重扫文件夹会清理已不存在的记录（万条测试数据回收）",
+      "pass": true,
+      "detail": "清理后总数=30（videos=25, audios=5）"
+    },
+    {
+      "name": "SES-01 重启渲染层后恢复上次队列与播放项（暂停态）",
+      "pass": true,
+      "detail": "恢复队列=h264_aac.mp4 qIndex=0 当前=h264_aac.mp4 paused=true"
+    },
+    {
+      "name": "UI-04 125%/150% 缩放下无横向溢出，mpv 视频窗口按 DPR 精确匹配孔洞",
+      "pass": true,
+      "detail": "125%: dpr=1.25 孔洞=712x590 → mpv 窗口=890x738(期望 890x738)；150%: dpr=1.5 孔洞=712x590 → mpv 窗口=1068x885(期望 1068x885)；重置 dpr=1"
+    },
+    {
+      "name": "APP-01 单实例锁：重复启动自动退出并将文件交给主实例打开",
+      "pass": true,
+      "detail": "第二实例退出码=0 用时331ms，主实例正在播放=demo_h264_aac.mp4"
+    }
+  ]
+}

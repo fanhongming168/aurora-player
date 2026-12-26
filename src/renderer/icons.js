@@ -1,0 +1,66 @@
+/* Aurora Player 图标集（原创线性图标，stroke=currentColor） */
+(function () {
+  const P = (d, extra = '') => `<path d="${d}" ${extra}/>`;
+  const ICONS = {
+    panel: P('M4 5h16v14H4z') + P('M9 5v14'),
+    filePlus: P('M6 3h8l4 4v14H6z') + P('M14 3v4h4') + P('M12 11v6M9 14h6'),
+    folderOpen: P('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3z') + P('M3 10h18l-2 8H5z'),
+    folder: P('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'),
+    pin: P('M12 17v5') + P('M8 3h8l-1 7 3 3H6l3-3z'),
+    mini: P('M4 5h16v14H4z') + P('M13 12h5v4h-5z'),
+    moon: P('M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'),
+    sun: P('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z') + P('M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'),
+    keyboard: P('M3 6h18v12H3z') + P('M7 10h.01M11 10h.01M15 10h.01M7 14h10'),
+    settings: P('M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z') + P('M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'),
+    min: P('M5 12h14'), max: P('M5 5h14v14H5z'), close: P('M6 6l12 12M18 6L6 18'),
+    search: P('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z') + P('M16.5 16.5L21 21'),
+    plus: P('M12 5v14M5 12h14'), minus: P('M5 12h14'),
+    sortDir: P('M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4'),
+    refresh: P('M20 11a8 8 0 0 0-14.5-4.5L4 8') + P('M4 4v4h4') + P('M4 13a8 8 0 0 0 14.5 4.5L20 16') + P('M20 20v-4h-4'),
+    shuffle: P('M16 4h4v4') + P('M4 20L20 4') + P('M16 20h4v-4') + P('M4 4l5 5M15 15l5 5'),
+    repeat: P('M17 3l4 4-4 4') + P('M3 11V9a2 2 0 0 1 2-2h16') + P('M7 21l-4-4 4-4') + P('M21 13v2a2 2 0 0 1-2 2H3'),
+    trash: P('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),
+    play: P('M7 4l13 8-13 8z', 'fill="currentColor" stroke="none"'),
+    pause: P('M7 4h4v16H7zM13 4h4v16h-4z', 'fill="currentColor" stroke="none"'),
+    prev: P('M6 5v14M19 5l-10 7 10 7z', 'fill="none"'),
+    next: P('M18 5v14M5 5l10 7-10 7z', 'fill="none"'),
+    back: P('M11 5L4 12l7 7') + P('M4 12h11a5 5 0 0 1 0 10h-2'),
+    fwd: P('M13 5l7 7-7 7') + P('M20 12H9a5 5 0 0 0 0 10h2'),
+    link: P('M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1') + P('M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'),
+    library: P('M4 4h6v16H4zM12 4h3v16h-3z') + P('M18 5l3 15'),
+    drop: P('M12 3v14') + P('M7 12l5 5 5-5') + P('M4 20h16'),
+    alert: P('M12 3l10 18H2z') + P('M12 9v5M12 17h.01'),
+    audio: P('M9 18V6l11-2v12') + P('M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'),
+    subtitles: P('M4 5h16v14H4z') + P('M7 10h4M13 10h4M7 14h6M15 14h2'),
+    volume: P('M4 9v6h4l5 4V5L8 9z') + P('M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'),
+    volumeMute: P('M4 9v6h4l5 4V5L8 9z') + P('M16 9l6 6M22 9l-6 6'),
+    camera: P('M4 8h4l2-2h4l2 2h4v11H4z') + P('M12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'),
+    video: P('M3 6h13v12H3z') + P('M16 10l5-3v10l-5-3z'),
+    info: P('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + P('M12 11v6M12 7.5h.01'),
+    fullscreen: P('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'),
+    exitFullscreen: P('M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5'),
+    check: P('M4 12l5 5L20 6'),
+    chevronDown: P('M6 9l6 6 6-6'), chevronRight: P('M9 6l6 6-6 6'), chevronLeft: P('M15 6l-6 6 6 6'),
+    external: P('M14 4h6v6M20 4l-9 9') + P('M18 14v5H5V6h5'),
+    clock: P('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + P('M12 7v5l3 2'),
+    rotateL: P('M4 9a8 8 0 1 1 2 9') + P('M4 4v5h5'),
+    rotateR: P('M20 9a8 8 0 1 0-2 9') + P('M20 4v5h-5'),
+    flipH: P('M12 3v18') + P('M4 7l5 10H4zM20 7l-5 10h5z'),
+    flipV: P('M3 12h18') + P('M7 4l10 5V4zM7 20l10-5v5z'),
+    aspect: P('M3 6h18v12H3z') + P('M7 10v4M17 10v4'),
+    zoomIn: P('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z') + P('M16.5 16.5L21 21M11 8v6M8 11h6'),
+    zoomOut: P('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z') + P('M16.5 16.5L21 21M8 11h6'),
+    reset: P('M4 12a8 8 0 1 0 2.3-5.7') + P('M4 4v4h4'),
+    film: P('M3 4h18v16H3z') + P('M7 4v16M17 4v16M3 8h4M3 16h4M17 8h4M17 16h4'),
+    music: P('M9 18V6l11-2v12') + P('M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'),
+    list: P('M4 6h16M4 12h16M4 18h10'),
+    grip: P('M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01', 'stroke-width="2.6"'),
+    pip: P('M3 5h18v14H3z') + P('M12 12h7v5h-7z', 'fill="currentColor"'),
+    globe: P('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + P('M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18')
+  };
+  window.ICONS = ICONS;
+  window.icon = (name, size = 20, cls = '') => {
+    const body = ICONS[name] || ICONS.info;
+    return `<svg class="ico ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  };
+})();

@@ -1,0 +1,227 @@
+{
+  "startedAt": "2026-12-26T10:19:53.864Z",
+  "mode": "packaged(F://AuroraPlayer//App//Aurora Player.exe)",
+  "host": {
+    "os": "win32 10.0.26100",
+    "cpus": "Intel(R) Core(TM) i3-10100 CPU @ 3.60GHz",
+    "cores": 8,
+    "memGB": 15.9
+  },
+  "results": {
+    "coldStart": [
+      {
+        "toTargetMs": 1057,
+        "toInteractiveMs": 1319
+      },
+      {
+        "toTargetMs": 492,
+        "toInteractiveMs": 879
+      },
+      {
+        "toTargetMs": 349,
+        "toInteractiveMs": 713
+      }
+    ],
+    "openToFirstFrame": [
+      {
+        "toInteractiveMs": 635,
+        "toFirstFrameMs": 1626
+      },
+      {
+        "toInteractiveMs": 838,
+        "toFirstFrameMs": 1467
+      },
+      {
+        "toInteractiveMs": 527,
+        "toFirstFrameMs": 1304
+      }
+    ],
+    "seek": {
+      "samples": [
+        {
+          "target": 150,
+          "ms": 15,
+          "ok": true
+        },
+        {
+          "target": 12,
+          "ms": 18,
+          "ok": true
+        },
+        {
+          "target": 171,
+          "ms": 14,
+          "ok": true
+        },
+        {
+          "target": 35,
+          "ms": 9,
+          "ok": true
+        },
+        {
+          "target": 95,
+          "ms": 19,
+          "ok": true
+        },
+        {
+          "target": 8,
+          "ms": 30,
+          "ok": true
+        },
+        {
+          "target": 128,
+          "ms": 30,
+          "ok": true
+        },
+        {
+          "target": 60,
+          "ms": 29,
+          "ok": true
+        }
+      ],
+      "medianMs": 19,
+      "maxMs": 30
+    },
+    "uiOps": {
+      "ipcRoundTrip20Ms": [
+        0.7,
+        0.5,
+        0.4,
+        0.5,
+        0.9,
+        0.6,
+        0.7,
+        1,
+        0.5,
+        0.5,
+        0.6,
+        0.9,
+        0.6,
+        0.5,
+        0.4,
+        0.5,
+        0.5,
+        0.6,
+        0.5,
+        0.5
+      ],
+      "medianMs": 0.5,
+      "p95Ms": 1,
+      "clickToPauseMs": 1.4,
+      "clickOk": true
+    },
+    "cpu": {
+      "windowSec": 10,
+      "cores": 8,
+      "playing": {
+        "pct": 1.875,
+        "deltaSec": 1.5,
+        "procs": [
+          {
+            "name": "Aurora Player",
+            "id": 4792,
+            "d": 0
+          },
+          {
+            "name": "Aurora Player",
+            "id": 16032,
+            "d": 0.375
+          },
+          {
+            "name": "Aurora Player",
+            "id": 16608,
+            "d": 0.078
+          },
+          {
+            "name": "Aurora Player",
+            "id": 19220,
+            "d": 0.641
+          },
+          {
+            "name": "Aurora Player",
+            "id": 19992,
+            "d": 0
+          },
+          {
+            "name": "mpv",
+            "id": 20716,
+            "d": 0.406
+          }
+        ]
+      },
+      "pausedVisible": {
+        "pct": 0.156,
+        "deltaSec": 0.125,
+        "procs": [
+          {
+            "name": "Aurora Player",
+            "id": 4792,
+            "d": 0
+          },
+          {
+            "name": "Aurora Player",
+            "id": 16032,
+            "d": 0.094
+          },
+          {
+            "name": "Aurora Player",
+            "id": 16608,
+            "d": 0
+          },
+          {
+            "name": "Aurora Player",
+            "id": 19220,
+            "d": 0.031
+          },
+          {
+            "name": "Aurora Player",
+            "id": 19992,
+            "d": 0
+          },
+          {
+            "name": "mpv",
+            "id": 20716,
+            "d": 0
+          }
+        ]
+      },
+      "minimizedPaused": {
+        "pct": 0.04,
+        "deltaSec": 0.032,
+        "procs": [
+          {
+            "name": "Aurora Player",
+            "id": 4792,
+            "d": 0
+          },
+          {
+            "name": "Aurora Player",
+            "id": 16032,
+            "d": 0
+          },
+          {
+            "name": "Aurora Player",
+            "id": 16608,
+            "d": 0.016
+          },
+          {
+            "name": "Aurora Player",
+            "id": 19220,
+            "d": 0.016
+          },
+          {
+            "name": "Aurora Player",
+            "id": 19992,
+            "d": 0
+          },
+          {
+            "name": "mpv",
+            "id": 20716,
+            "d": 0
+          }
+        ]
+      }
+    }
+  },
+  "finishedAt": "2026-12-26T10:21:00.194Z"
+}

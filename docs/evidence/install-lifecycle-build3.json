@@ -1,0 +1,91 @@
+{
+  "build": {
+    "installer": "dist/AuroraPlayer-Setup-1.0.0-win-x64.exe",
+    "bytes": 130434148,
+    "sha256": "05edd8fb7b47c2b19ff3ef504d85a9aec467890253e1317a252f9bce0e60718e",
+    "appAsarSha256": "213e4fd01905f30d43e7cbdb527cc8f0b5e54510f8dfdf67b6c2e18ed827df96"
+  },
+  "upgrade": {
+    "from_appAsar": "53bc993a0ed83c5af70594bcd54e9ab2bd1df89428ac203fb03d4d78290fdc96",
+    "to_appAsar": "213e4fd01905f30d43e7cbdb527cc8f0b5e54510f8dfdf67b6c2e18ed827df96",
+    "waitedSeconds": 32,
+    "configMd5Before": "6179807bc538ee71aee79100b6aaec61",
+    "configMd5After": "6179807bc538ee71aee79100b6aaec61",
+    "shortcutRecreated": "2026-12-26T18:46:54+08:00"
+  },
+  "packagedProbe": {
+    "isPackaged": true,
+    "dataDir": "F://AuroraPlayerData",
+    "electron": "35.7.5",
+    "chrome": "134.0.6998.205",
+    "hwdec": "d3d11va",
+    "video": {
+      "w": 1280,
+      "h": 720
+    },
+    "crop1to1": "720x720+280+0",
+    "cropAppliedProp": "720x720+280+0",
+    "panscan": 1,
+    "infoSynced": true,
+    "exportDiag": {
+      "canceled": false,
+      "path": "F://AuroraPlayerData//tmp//diag-installed.txt",
+      "bytes": 43599,
+      "firstLine": "Aurora Player 诊断信息（在本机生成，不会上传到任何服务器）",
+      "form": "安装形态: 安装版"
+    },
+    "aboutDiagButton": true
+  },
+  "unicodeSpacePathInstall": {
+    "dir": "F://Aurora 测试//播放器",
+    "appAsarSha256": "213e4fd01905f30d43e7cbdb527cc8f0b5e54510f8dfdf67b6c2e18ed827df96",
+    "mpvPath": "F://Aurora 测试//播放器//resources//mpv//mpv.exe",
+    "loaded": true,
+    "hwdec": "d3d11va",
+    "time": 0.833333,
+    "title": "demo_h264_aac.mp4",
+    "uninstall": {
+      "installDirRemoved": true,
+      "mp4Default": "",
+      "mkvDefault": "",
+      "mp3Default": "",
+      "flacDefault": "",
+      "progIdKeysGone": [
+        "Aurora.mp4",
+        "Aurora.mkv",
+        "Aurora.mp3"
+      ],
+      "desktopShortcutGone": true,
+      "startMenuGone": true,
+      "dataKept": true,
+      "samplesKept": true
+    }
+  },
+  "reinstall": {
+    "dir": "F://AuroraPlayer//App",
+    "appAsarSha256": "213e4fd01905f30d43e7cbdb527cc8f0b5e54510f8dfdf67b6c2e18ed827df96",
+    "uninstallRegKey": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\a2555e9d-c8f6-5030-b05d-439f8f5e5044",
+    "shortcutRecreated": "2026-12-26T18:52:33+08:00",
+    "runningAfterSilentInstall": 0
+  },
+  "audit": {
+    "command": "npm audit --registry=https://registry.npmjs.org --json",
+    "prod": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "all": {
+      "info": 0,
+      "low": 0,
+      "moderate": 7,
+      "high": 3,
+      "critical": 0,
+      "total": 10
+    },
+    "note": "生产依赖仅 koffi@3.5.1（0 漏洞）；全部 10 条均位于构建/开发期依赖（electron@35.7.5 及其工具链），修复建议均为跨主版本变更。"
+  }
+}

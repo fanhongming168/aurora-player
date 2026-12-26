@@ -1,0 +1,107 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:6f1d0a8e-3c3f-4c7b-9a2e-1a2b3c4d5e6f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T09:00:00Z",
+    "tools": [{ "vendor": "Aurora Player Project", "name": "manual-sbom", "version": "1.0" }],
+    "component": {
+      "type": "application",
+      "bom-ref": "aurora-player@1.0.0",
+      "name": "Aurora Player",
+      "version": "1.0.0",
+      "description": "本地优先的 Windows 桌面视频播放器（Electron 界面 + mpv 内核）",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "supplier": { "name": "Aurora Player Project" }
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "mpv@0.42.0-269-gafd386480",
+      "name": "mpv",
+      "version": "0.42.0-269-gafd386480",
+      "description": "独立进程播放内核（resources/mpv/mpv.exe，未修改）",
+      "licenses": [{ "expression": "GPL-2.0-or-later" }],
+      "hashes": [{ "alg": "SHA-256", "content": "96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0" }],
+      "externalReferences": [{ "type": "vcs", "url": "https://github.com/mpv-player/mpv/tree/afd386480" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ffmpeg@N-129782-ga08586ab6",
+      "name": "FFmpeg",
+      "version": "N-129782-ga08586ab6",
+      "description": "libavcodec 63.30.100 / libavformat 63.21.102 / libavfilter 12.12.101 / libavutil 61.21.102 / libswscale 10.6.100 / libswresample 7.7.100，静态链接于 mpv.exe",
+      "licenses": [{ "expression": "LGPL-2.1-or-later OR GPL-2.0-or-later" }],
+      "externalReferences": [{ "type": "vcs", "url": "https://github.com/FFmpeg/FFmpeg" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "libplacebo@7.414.0",
+      "name": "libplacebo",
+      "version": "7.414.0",
+      "description": "GPU 渲染与色调映射，静态链接于 mpv.exe",
+      "licenses": [{ "expression": "LGPL-2.1-or-later" }],
+      "externalReferences": [{ "type": "vcs", "url": "https://code.videolan.org/videolan/libplacebo" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "libass",
+      "name": "libass",
+      "version": "bundled-in-mpv-build",
+      "description": "ASS/SSA 字幕排版渲染，静态链接于 mpv.exe",
+      "licenses": [{ "expression": "ISC" }],
+      "externalReferences": [{ "type": "vcs", "url": "https://github.com/libass/libass" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "d3dcompiler_43",
+      "name": "d3dcompiler_43.dll",
+      "version": "DirectX SDK redistributable (bundled with mpv Windows build)",
+      "description": "mpv D3D11 着色器编译运行时（resources/mpv/d3dcompiler_43.dll）",
+      "licenses": [{ "name": "Microsoft DirectX End-User Runtime redistributable" }],
+      "hashes": [{ "alg": "SHA-256", "content": "4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345" }]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "electron@35.7.5",
+      "name": "Electron",
+      "version": "35.7.5",
+      "description": "Chromium 134.0.6998.205 / Node.js 22.16.0 运行时",
+      "licenses": [{ "id": "MIT" }],
+      "externalReferences": [{ "type": "vcs", "url": "https://github.com/electron/electron/tree/v35.7.5" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "chromium@134.0.6998.205",
+      "name": "Chromium",
+      "version": "134.0.6998.205",
+      "description": "随 Electron 发行；许可证汇编见安装根目录 LICENSES.chromium.html",
+      "licenses": [{ "expression": "BSD-3-Clause AND (MIT OR BSD-2-Clause OR Apache-2.0 OR MPL-2.0 AND others)" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "node@22.16.0",
+      "name": "Node.js",
+      "version": "22.16.0",
+      "description": "随 Electron 内置；内置 node:sqlite 模块用于媒体库",
+      "licenses": [{ "id": "MIT" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "koffi@3.5.1",
+      "name": "koffi",
+      "version": "3.5.1",
+      "description": "FFI，仅用于调用 user32.dll 定位 mpv 窗口（app.asar.unpacked/node_modules/koffi）",
+      "licenses": [{ "id": "MIT" }],
+      "purl": "pkg:npm/koffi@3.5.1",
+      "externalReferences": [{ "type": "vcs", "url": "https://github.com/Koromix/koffi" }]
+    }
+  ],
+  "dependencies": [
+    { "ref": "aurora-player@1.0.0", "dependsOn": ["electron@35.7.5", "koffi@3.5.1", "mpv@0.42.0-269-gafd386480"] },
+    { "ref": "electron@35.7.5", "dependsOn": ["chromium@134.0.6998.205", "node@22.16.0"] },
+    { "ref": "mpv@0.42.0-269-gafd386480", "dependsOn": ["ffmpeg@N-129782-ga08586ab6", "libplacebo@7.414.0", "libass", "d3dcompiler_43"] }
+  ]
+}
