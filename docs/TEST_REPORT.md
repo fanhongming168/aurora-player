@@ -18,6 +18,7 @@
 | 打包 | NSIS 安装包生成成功（electron-builder 26.18.0），内容核对通过 | `docs\evidence`、本报告 §6 |
 | 安装 / 卸载 / 重装（本机） | **PASS**（构建 #2：安装到 `F:\AuroraPlayer\App`、卸载彻底清理、重装；构建 #3：覆盖升级保留设置、中文空格路径 `F:\Aurora 测试\播放器` 安装→播放→卸载清理、重装回 `F:\AuroraPlayer\App`） | 本报告 §6、`docs\evidence\install-lifecycle-build3.json` |
 | 依赖漏洞审计（`npm audit`，官方源） | 生产依赖仅 `koffi@3.5.1` → **0 条**；开发/构建期依赖 **10 条（3 high / 7 moderate）**，全部来自 Electron 35.7.5 与 electron-builder 26.18.0 工具链，修复均需跨主版本；已披露（§9 第 9 条、`KNOWN_LIMITS.md`、`SBOM.md` §4） | `docs\evidence\install-lifecycle-build3.json` |
+| GitHub Actions CI（真实 public 仓库，托管 `windows-latest` runner） | **PASS**（run 51947428601，2026-12-26）：13 个步骤全部 success——依赖安装、mpv 三项哈希校验、语法检查、12 单测、NSIS 打包、产物校验、artifact 上传；首跑 run 51947058741 暴露 electron-builder 隐式发布问题，已修复（`--publish never`）。局限：E2E/安装/性能不在托管 CI 运行；CI 安装包与本地交付包字节不同（§6.8） | `docs\evidence\ci-run.json`、`docs\evidence\ci-job-160611439407.log` |
 | 干净 Win10/Win11 虚拟机全流程 | **NOT VERIFIED**（无虚拟机环境） | — |
 | Defender 扫描 | 构建 #1 `found no threats`；**最终构建（#2、#3）未能复扫**（本机 Defender 服务处于停止/禁用状态，由第三方安全软件接管），最终安装包扫描 **NOT VERIFIED**；建议安装前自行右键扫描 | 本报告 §6.6 |
 | 代码签名 | 无证书，未签名（SmartScreen 会提示未知发布者） | 本报告 §6.6 |
@@ -176,6 +177,15 @@
 4. **卸载清理**：`"F:\Aurora 测试\播放器\Uninstall Aurora Player.exe" /S` 后：安装目录已删除；`HKCU\Software\Classes\.mp4/.mkv/.mp3/.flac` 默认值均为空；`Aurora.mp4/.mkv/.mp3` ProgId 键不存在；桌面无 Aurora 快捷方式、开始菜单无 Aurora 项；`F:\AuroraPlayerData\config.json` 与 `samples\demo_h264_aac.mp4` 保留。
 5. **重装**：`/S /D=F:\AuroraPlayer\App` 重装 #3；`app.asar` `213e4fd0…df96`；卸载项 `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\a2555e9d-c8f6-5030-b05d-439f8f5e5044`（DisplayName “Aurora Player 1.0.0”，UninstallString `"F:\AuroraPlayer\App\Uninstall Aurora Player.exe" /currentuser`）恢复；桌面快捷方式重建（18:52:33）；静默安装后无自启残留进程。最终状态：已安装 #3 于 `F:\AuroraPlayer\App`，桌面快捷方式在位。
 
+### 6.8 GitHub Actions 实跑记录（2026-12-26，真实 public 仓库）
+
+- 仓库：<https://github.com/fanhongming168/aurora-player>（public，默认分支 `main`）。本机 git 协议被网络阻断，经 REST API 建库并以 58 个 blob → tree → commit → ref 推送完整工程快照。证据：`docs\evidence\ci-run.json`；作业全文日志 `docs\evidence\ci-job-160610281248.log`（首跑失败）、`docs\evidence\ci-job-160611439407.log`（复跑成功）。
+- **首跑 run 51947058741（commit `54d4997`，failure，102 s）**：`npm ci`（package-lock 全部解析自 registry.npmjs.org）、mpv 运行时下载与三项 SHA-256 校验、语法检查、12/12 单测全部成功；“Package NSIS installer (unsigned)” 失败——electron-builder 26.18.0 在 CI 环境下自动开启隐式发布（日志 `Implicit publishing triggered by CI detection … Please use --publish explicitly`），安装包与 blockmap 实际已生成，但发布阶段因未设置 `GH_TOKEN` 报错退出（`GitHub Personal Access Token is not set …`，exit code 1）。
+- **修复 commit `3269c38`**：`package.json` 的 `dist` 改为 `electron-builder --win nsis --x64 --publish never`；`scripts/release.mjs` 同步加 `--publish never`；`.github/workflows/ci.yml` 注释说明。本机复验：`node --check scripts/release.mjs` 通过、workflow YAML 可解析、`npm test` 12/12 PASS。
+- **复跑 run 51947428601（commit `62db1ef`，success，99 s，job `160611439407`）**：13 个步骤全部 success。作业日志关键输出：mpv 归档 `f91b579e…a63a`、`mpv.exe` `96339a38…c1f0`、`d3dcompiler_43.dll` `4b074a39…0345` 三项均与固定值一致；`# tests 12 / # pass 12 / # fail 0`；安装包 `AuroraPlayer-Setup-1.0.0-win-x64.exe` **130,434,562 字节**，SHA-256 `39126c3b7c87d5ad57edd84a151af445d68c9ad1cc4b03d2e2c0e0ad80118bcc`；`app.asar` SHA-256 `db5a3d7e38643dc545e5499f5c122e10db62a0b62c7c4a55c08a9ef651771531`；打包后的 `resources/mpv/mpv.exe` 复查哈希通过；`upload-artifact@v4` 上传 `AuroraPlayer-Setup-win-x64`（**130,440,984 字节**，zip SHA-256 `532288574110e14cbbd4eeb1cf86c66bdda95b954e7e371d6a9c7efcd9bd407d`，保留至 2027-01-09）。
+- **CI 构建 vs 本地交付构建 #3**：安装包字节不同（CI 130,434,562 字节 / `39126c3b…8bcc`；本地 130,434,148 字节 / `05edd8fb…718e`）。原因：CI 提交比 #3 多了 `--publish never`（`package.json` 文本变化被打进 `app.asar`，asar 哈希 `db5a3d7e…` vs `213e4fd0…`），另加 electron-builder/NSIS 写入的构建环境元数据；`mpv.exe` 与 `d3dcompiler_43.dll` 哈希两侧一致。**交付物仍是本地构建 #3 的 `05edd8fb…718e`**。
+- **未在 CI 中执行**：57 项 E2E、安装/卸载/重装、性能基准、Defender 扫描（托管 runner 无桌面会话与本地合成片源，workflow 内已留自托管 runner 的注释）；artifact zip 本体未回下载复核（本机到制品下载链路仅 13–35 KB/s），其大小与哈希取自 Actions 日志与 REST 元数据。
+
 ## 7. 安全与合规检查
 
 | 检查项 | 结果 | 依据 |
@@ -191,7 +201,8 @@
 | 播放时阻止休眠 / 暂停释放 | PASS（代码与事件核对） | `powerSaveBlocker` 在 `file-loaded` 后启用、`pause/unpause` 与 `eof-reached`/`end-file`/`stop` 时更新；未做 120 秒实测的系统级 `powercfg` 观测（见限制说明） |
 | 依赖漏洞检查（npm audit） | ⚠️ 已披露 | 官方源（`--registry=https://registry.npmjs.org`；npmmirror 未实现 audit 接口）：生产依赖 2 个包 → 0 条；全量 341 个包 → 10 条（3 high：Electron、extract-zip、tar；7 moderate：electron-builder 工具链）。全部位于开发/构建期依赖，修复均需跨主版本（Electron 45.x 等）；运行期仅 `koffi@3.5.1` 进入安装包且无公告。评估与计划见 §9 第 9 条、`KNOWN_LIMITS.md` |
 | 诊断信息导出（查看 / 导出） | PASS | 关于 → “导出诊断信息”：系统保存对话框输出 txt（配置、崩溃转储清单、主日志末尾 400 行、mpv 日志末尾 200 行），仅本地生成；测试快捷路径限定在数据目录内、越界被拒（E2E DIAG-01）；启动时读取新增转储数量并通过 `crashNew` 提示一次（逻辑已代码核对，未注入真实转储做 E2E） |
-| 构建流水线与 CI | ⚠️ | `scripts/release.mjs`（`npm run release`：语法 → 单测 → 可选 E2E → 打包 → SHA-256）：以 `--no-e2e --skip-package` 实跑验证了步骤 1/2/5（语法检查、12 单测、产物 SHA-256 输出），步骤 3（E2E）与步骤 4（electron-builder 打包）此前已分别实测；整条脚本**未一次性从头跑到尾**（避免重复打包改变安装包字节导致哈希变化）。`.github/workflows/ci.yml` 已编写，本机无 GitHub Actions 环境**未实跑（NOT VERIFIED）**；另输出 `dist\AuroraPlayer-Setup-1.0.0-win-x64.exe.sha256` |
+| 发布脚本（`npm run release`） | ⚠️ | `scripts/release.mjs`（语法 → 单测 → 可选 E2E → 打包 → SHA-256）：以 `--no-e2e --skip-package` 实跑验证了步骤 1/2/5（语法检查、12 单测、产物 SHA-256 输出）；步骤 3（E2E）与步骤 4（electron-builder 打包，追加 `--publish never` 后）均已分别实测，打包同参数亦经 GitHub Actions 实跑验证；整条脚本**未一次性从头跑到尾**（避免重复打包改变安装包字节导致哈希变化）；另输出 `dist\AuroraPlayer-Setup-1.0.0-win-x64.exe.sha256` |
+| GitHub Actions 实跑 | PASS | 真实 public 仓库 `fanhongming168/aurora-player`，托管 `windows-latest` runner：run 51947058741 首跑在打包步骤暴露 electron-builder 隐式发布问题 → 修复（`--publish never`，commit `3269c38`）→ run 51947428601（commit `62db1ef`）13 个步骤全部 success：依赖安装、mpv 三项哈希、语法检查、12 单测、NSIS 打包、产物校验（安装包 `39126c3b…8bcc`、asar `db5a3d7e…`）与 artifact 上传（130,440,984 字节）。E2E/安装/性能不在托管 CI 执行；详见 §6.8、`docs\evidence\ci-run.json` |
 | 第三方许可与 SBOM | PASS | `legal\`：THIRD_PARTY_NOTICES、GPL-2.0、LGPL-2.1、koffi/Electron MIT、PATENT_NOTICE、sbom.cdx.json；`docs\SBOM.md`；打包进 `resources\legal\` |
 | 未验证能力未写成“支持” | PASS | FORMAT_MATRIX / KNOWN_LIMITS / 本报告均区分 PASS/NOT VERIFIED |
 | GPL 源码随附 | 部分 | 交付环境无外网，未附 mpv/FFmpeg 源码包，仅给出上游仓库与提交及书面要约说明（KNOWN_LIMITS §3.13） |
@@ -313,7 +324,7 @@
 7. P1 未做项：缩略图进度预览、画中画、快捷键自定义、播放列表保存管理、SMB 直连缓冲。
 8. 无外网导致 GPL 源码包未随附（提供上游仓库/提交/重建说明）。
 9. 依赖漏洞：`npm audit` 对开发/构建期依赖（Electron 35.7.5、electron-builder 26.18.0 及传递依赖）报告 10 条公告（3 high / 7 moderate），生产依赖仅 `koffi@3.5.1` 为 0 条；修复均需跨主版本升级（如 Electron 45.x）。当前 Electron 主版本已超出官方支持窗口。缓解现状：应用仅加载本地打包内容、CSP `default-src 'self'`、拒绝新窗口/远程导航/全部权限请求、默认不开放远程调试端口（文档中的 `--remote-debugging-port` 仅自动化测试使用）；计划在 1.1.0 升级 Electron/electron-builder 并全量回归。
-10. `.github/workflows/ci.yml` 已编写但未在真实 GitHub Actions 运行（NOT VERIFIED）；`npm run release` 脚本以 `--no-e2e --skip-package` 实跑通过（语法检查、单测、SHA-256 输出），并支持 `--skip-package` 用于仅校验已有产物；打包与 E2E 步骤已分别实测，整链一次跑完会重新生成安装包（字节可能变化），故未在交付后重跑。
+10. ~~CI 未实跑~~ 已关闭：GitHub Actions 已在真实 public 仓库（`fanhongming168/aurora-player`）实跑通过（run 51947428601，§6.8）；首跑暴露的 electron-builder 26 隐式发布问题已用 `--publish never` 修复。保留事项：`npm run release` 脚本以分步方式验证（`--no-e2e --skip-package` 本机实跑；打包同参数经 CI 实跑），未在交付后整链一次跑完（重新打包会改变安装包字节）；托管 CI 不执行 E2E/安装/性能基准，如需在 CI 中跑 E2E 需自托管带桌面会话与合成片源的 Windows runner（workflow 内已留注释）。
 11. 画面“裁剪”实现为按比例居中裁剪预设（16:9/4:3/21:9/2.35:1/1:1），不含鼠标框选自由裁剪区域；旋转 90°/270° 时按显示方向换算裁剪矩形（算法已计入，E2E 仅验证未旋转场景）。
 12. 启动时新增崩溃转储提示依赖 Chromium `crashReporter` 实际写出 `crash\reports\*.dmp`；本次未人为制造真实转储做端到端断言（诊断导出、转储清单读取与关于页入口已实测）。
 

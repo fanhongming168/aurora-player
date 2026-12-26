@@ -1,0 +1,341 @@
+2026-12-26T12:22:19.5657813Z Current runner version: '2.338.2'
+2026-12-26T12:22:19.5687991Z ##[group]Runner Image Provisioner
+2026-12-26T12:22:19.5689033Z Hosted Compute Agent
+2026-12-26T12:22:19.5689600Z Version: 20261207.648
+2026-12-26T12:22:19.5690211Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-26T12:22:19.5690975Z Build Date: 2026-12-07T12:11:09Z
+2026-12-26T12:22:19.5691678Z Worker ID: {f04c68fa-b827-4418-8431-6820897d8839}
+2026-12-26T12:22:19.5692429Z Region: eastus
+2026-12-26T12:22:19.5692970Z Cloud: Azure
+2026-12-26T12:22:19.5693537Z ##[endgroup]
+2026-12-26T12:22:19.5694847Z ##[group]Operating System
+2026-12-26T12:22:19.5695494Z Microsoft Windows Server 2025
+2026-12-26T12:22:19.5696233Z 10.0.26100
+2026-12-26T12:22:19.5696742Z Datacenter
+2026-12-26T12:22:19.5697231Z ##[endgroup]
+2026-12-26T12:22:19.5698346Z ##[group]Runner Image
+2026-12-26T12:22:19.5698953Z Image: windows-2025-vs2026
+2026-12-26T12:22:19.5699540Z Version: 20261213.340.1
+2026-12-26T12:22:19.5701237Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-26T12:22:19.5702981Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-26T12:22:19.5703947Z ##[endgroup]
+2026-12-26T12:22:19.5705159Z ##[group]GITHUB_TOKEN Permissions
+2026-12-26T12:22:19.5707378Z Contents: read
+2026-12-26T12:22:19.5708025Z Metadata: read
+2026-12-26T12:22:19.5708536Z ##[endgroup]
+2026-12-26T12:22:19.5710651Z Secret source: Actions
+2026-12-26T12:22:19.5711583Z Cache mode: write
+2026-12-26T12:22:19.5712218Z Prepare workflow directory
+2026-12-26T12:22:19.6041155Z Prepare all required actions
+2026-12-26T12:22:19.6102715Z Getting action download info
+2026-12-26T12:22:19.8670618Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-26T12:22:19.9584094Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-26T12:22:20.0883693Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-26T12:22:20.3530255Z Complete job name: test-and-package
+2026-12-26T12:22:20.4927139Z ##[group]Run actions/checkout@v4
+2026-12-26T12:22:20.4928554Z with:
+2026-12-26T12:22:20.4929061Z   repository: fanhongming168/aurora-player
+2026-12-26T12:22:20.4932926Z   token: ***
+2026-12-26T12:22:20.4933340Z   ssh-strict: true
+2026-12-26T12:22:20.4933771Z   ssh-user: git
+2026-12-26T12:22:20.4934237Z   persist-credentials: true
+2026-12-26T12:22:20.4934714Z   clean: true
+2026-12-26T12:22:20.4935158Z   sparse-checkout-cone-mode: true
+2026-12-26T12:22:20.4935684Z   fetch-depth: 1
+2026-12-26T12:22:20.4936153Z   fetch-tags: false
+2026-12-26T12:22:20.4936624Z   show-progress: true
+2026-12-26T12:22:20.4937057Z   lfs: false
+2026-12-26T12:22:20.4937475Z   submodules: false
+2026-12-26T12:22:20.4937991Z   set-safe-directory: true
+2026-12-26T12:22:20.4938613Z   allow-unsafe-pr-checkout: false
+2026-12-26T12:22:20.4939516Z env:
+2026-12-26T12:22:20.4940502Z   MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+2026-12-26T12:22:20.4941812Z   MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:20.4942819Z   MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:20.4943921Z   D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:20.4944707Z ##[endgroup]
+2026-12-26T12:22:20.6329352Z Syncing repository: fanhongming168/aurora-player
+2026-12-26T12:22:20.6330993Z ##[group]Getting Git version info
+2026-12-26T12:22:20.6331580Z Working directory is 'D:\a\aurora-player\aurora-player'
+2026-12-26T12:22:20.7101223Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-26T12:22:21.0934583Z git version 2.56.1.windows.2
+2026-12-26T12:22:21.0978714Z ##[endgroup]
+2026-12-26T12:22:21.0998096Z Temporarily overriding HOME='D:\a\_temp\343a2c62-7d9d-4317-9c59-ef03f713737b' before making global git config changes
+2026-12-26T12:22:21.1002942Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T12:22:21.1008878Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\aurora-player\aurora-player
+2026-12-26T12:22:21.1643493Z Deleting the contents of 'D:\a\aurora-player\aurora-player'
+2026-12-26T12:22:21.1649216Z ##[group]Initializing the repository
+2026-12-26T12:22:21.1657377Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\aurora-player\aurora-player
+2026-12-26T12:22:21.2408848Z Initialized empty Git repository in D:/a/aurora-player/aurora-player/.git/
+2026-12-26T12:22:21.2456691Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/fanhongming168/aurora-player
+2026-12-26T12:22:21.3123089Z ##[endgroup]
+2026-12-26T12:22:21.3124391Z ##[group]Disabling automatic garbage collection
+2026-12-26T12:22:21.3132344Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-26T12:22:21.3427135Z ##[endgroup]
+2026-12-26T12:22:21.3429038Z ##[group]Setting up auth
+2026-12-26T12:22:21.3437368Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T12:22:21.3728543Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-26T12:22:22.7916567Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T12:22:22.8204682Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-26T12:22:23.2791812Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T12:22:23.3111482Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-26T12:22:23.8013101Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-26T12:22:23.8314612Z ##[endgroup]
+2026-12-26T12:22:23.8315278Z ##[group]Fetching the repository
+2026-12-26T12:22:23.8326756Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +54d49973c7a48d32ca88eea40eba875e633261f9:refs/remotes/origin/main
+2026-12-26T12:22:24.9099497Z From https://github.com/fanhongming168/aurora-player
+2026-12-26T12:22:24.9101072Z  * [new ref]         54d49973c7a48d32ca88eea40eba875e633261f9 -> origin/main
+2026-12-26T12:22:24.9144031Z ##[endgroup]
+2026-12-26T12:22:24.9144693Z ##[group]Determining the checkout info
+2026-12-26T12:22:24.9146873Z ##[endgroup]
+2026-12-26T12:22:24.9158130Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-26T12:22:24.9620606Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-26T12:22:24.9934881Z ##[group]Checking out the ref
+2026-12-26T12:22:24.9944913Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-26T12:22:25.0782828Z Switched to a new branch 'main'
+2026-12-26T12:22:25.0846162Z branch 'main' set up to track 'origin/main'.
+2026-12-26T12:22:25.0889798Z ##[endgroup]
+2026-12-26T12:22:25.1310481Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-26T12:22:25.1582316Z 54d49973c7a48d32ca88eea40eba875e633261f9
+2026-12-26T12:22:25.1998978Z ##[group]Run actions/setup-node@v4
+2026-12-26T12:22:25.1999366Z with:
+2026-12-26T12:22:25.1999597Z   node-version: 22
+2026-12-26T12:22:25.2000367Z   cache: npm
+2026-12-26T12:22:25.2000588Z   always-auth: false
+2026-12-26T12:22:25.2000850Z   check-latest: false
+2026-12-26T12:22:25.2002885Z   token: ***
+2026-12-26T12:22:25.2003124Z env:
+2026-12-26T12:22:25.2003649Z   MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+2026-12-26T12:22:25.2004253Z   MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:25.2004770Z   MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:25.2005247Z   D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:25.2005613Z ##[endgroup]
+2026-12-26T12:22:25.3488479Z Found in cache @ C:\hostedtoolcache\windows\node\22.24.0\x64
+2026-12-26T12:22:25.3494964Z (node:7412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T12:22:25.3495611Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T12:22:25.3497686Z ##[group]Environment details
+2026-12-26T12:22:30.0239377Z node: v22.24.0
+2026-12-26T12:22:30.0243070Z npm: 10.9.9
+2026-12-26T12:22:30.0243518Z yarn: 1.22.22
+2026-12-26T12:22:30.0244776Z ##[endgroup]
+2026-12-26T12:22:30.0934385Z [command]C:\Windows\system32\cmd.exe /D /S /C "C:\hostedtoolcache\windows\node\22.24.0\x64\npm.cmd config get cache"
+2026-12-26T12:22:30.6072309Z C:\npm\cache
+2026-12-26T12:22:30.8984204Z npm cache is not found
+2026-12-26T12:22:30.9285532Z ##[group]Run npm ci
+2026-12-26T12:22:30.9286037Z [36;1mnpm ci[0m
+2026-12-26T12:22:30.9778537Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-26T12:22:30.9778955Z env:
+2026-12-26T12:22:30.9779488Z   MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+2026-12-26T12:22:30.9780108Z   MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:30.9780719Z   MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:30.9781208Z   D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:30.9781604Z ##[endgroup]
+2026-12-26T12:22:46.9236148Z 
+2026-12-26T12:22:46.9243204Z added 322 packages, and audited 323 packages in 15s
+2026-12-26T12:22:46.9243512Z 
+2026-12-26T12:22:46.9243663Z 49 packages are looking for funding
+2026-12-26T12:22:46.9244108Z   run `npm fund` for details
+2026-12-26T12:22:47.0120123Z 
+2026-12-26T12:22:47.0121371Z 10 vulnerabilities (7 moderate, 3 high)
+2026-12-26T12:22:47.0121714Z 
+2026-12-26T12:22:47.0122199Z To address issues that do not require attention, run:
+2026-12-26T12:22:47.0122637Z   npm audit fix
+2026-12-26T12:22:47.0122834Z 
+2026-12-26T12:22:47.0123051Z To address all issues (including breaking changes), run:
+2026-12-26T12:22:47.0123495Z   npm audit fix --force
+2026-12-26T12:22:47.0123758Z 
+2026-12-26T12:22:47.0123945Z Run `npm audit` for details.
+2026-12-26T12:22:48.3003488Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-26T12:22:48.3004002Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-26T12:22:48.3004373Z [36;1m$archive = Join-Path $env:RUNNER_TEMP 'mpv-runtime.7z'[0m
+2026-12-26T12:22:48.3004838Z [36;1mcurl.exe -fsSL --retry 3 --retry-delay 5 -o $archive $env:MPV_RELEASE_URL[0m
+2026-12-26T12:22:48.3005299Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'mpv download failed' }[0m
+2026-12-26T12:22:48.3005731Z [36;1m$archiveHash = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()[0m
+2026-12-26T12:22:48.3006151Z [36;1mWrite-Output "mpv archive sha256=$archiveHash"[0m
+2026-12-26T12:22:48.3006654Z [36;1mif ($archiveHash -ne $env:MPV_ARCHIVE_SHA256) { throw "mpv archive SHA-256 mismatch: $archiveHash" }[0m
+2026-12-26T12:22:48.3007114Z [36;1m$sevenZip = Join-Path ${env:ProgramFiles} '7-Zip\7z.exe'[0m
+2026-12-26T12:22:48.3007595Z [36;1mif (-not (Test-Path -LiteralPath $sevenZip)) { $sevenZip = '7z.exe' }[0m
+2026-12-26T12:22:48.3008243Z [36;1mNew-Item -ItemType Directory -Force vendor/mpv | Out-Null[0m
+2026-12-26T12:22:48.3008749Z [36;1m& $sevenZip x -y '-ovendor/mpv' $archive | Out-Null[0m
+2026-12-26T12:22:48.3009113Z [36;1mif ($LASTEXITCODE -ne 0) { throw '7z extract failed' }[0m
+2026-12-26T12:22:48.3009673Z [36;1m$mpv = (Get-FileHash -Algorithm SHA256 'vendor/mpv/mpv.exe').Hash.ToLower()[0m
+2026-12-26T12:22:48.3010161Z [36;1m$d3d = (Get-FileHash -Algorithm SHA256 'vendor/mpv/d3dcompiler_43.dll').Hash.ToLower()[0m
+2026-12-26T12:22:48.3010563Z [36;1mWrite-Output "mpv.exe sha256=$mpv"[0m
+2026-12-26T12:22:48.3010910Z [36;1mWrite-Output "d3dcompiler_43.dll sha256=$d3d"[0m
+2026-12-26T12:22:48.3011296Z [36;1mif ($mpv -ne $env:MPV_EXE_SHA256) { throw "vendor mpv.exe mismatch: $mpv" }[0m
+2026-12-26T12:22:48.3011797Z [36;1mif ($d3d -ne $env:D3DCOMPILER_SHA256) { throw "d3dcompiler_43.dll mismatch: $d3d" }[0m
+2026-12-26T12:22:48.3073595Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-26T12:22:48.3074114Z env:
+2026-12-26T12:22:48.3074687Z   MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+2026-12-26T12:22:48.3075631Z   MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:48.3076188Z   MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:48.3076668Z   D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:48.3077076Z ##[endgroup]
+2026-12-26T12:22:49.1412586Z mpv archive sha256=f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:50.9177595Z mpv.exe sha256=96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:50.9178584Z d3dcompiler_43.dll sha256=4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:50.9730755Z ##[group]Run $bad = 0
+2026-12-26T12:22:50.9731144Z [36;1m$bad = 0[0m
+2026-12-26T12:22:50.9731482Z [36;1mGet-ChildItem -Recurse -Include *.js,*.mjs -Path src,tests,scripts | ForEach-Object {[0m
+2026-12-26T12:22:50.9731891Z [36;1m  node --check $_.FullName[0m
+2026-12-26T12:22:50.9732229Z [36;1m  if ($LASTEXITCODE -ne 0) { $bad++ }[0m
+2026-12-26T12:22:50.9732509Z [36;1m}[0m
+2026-12-26T12:22:50.9732733Z [36;1mif ($bad -gt 0) { exit 1 }[0m
+2026-12-26T12:22:50.9789879Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-26T12:22:50.9790635Z env:
+2026-12-26T12:22:50.9791151Z   MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+2026-12-26T12:22:50.9791753Z   MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:50.9792258Z   MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:50.9792843Z   D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:50.9793254Z ##[endgroup]
+2026-12-26T12:22:52.3350658Z ##[group]Run npm test
+2026-12-26T12:22:52.3351099Z [36;1mnpm test[0m
+2026-12-26T12:22:52.3410456Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-26T12:22:52.3410850Z env:
+2026-12-26T12:22:52.3411350Z   MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+2026-12-26T12:22:52.3412044Z   MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:52.3412563Z   MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:52.3413057Z   D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:52.3413505Z ##[endgroup]
+2026-12-26T12:22:52.8934597Z 
+2026-12-26T12:22:52.8935710Z > aurora-player@1.0.0 test
+2026-12-26T12:22:52.8936297Z > node --test tests/*.test.js
+2026-12-26T12:22:52.8937102Z 
+2026-12-26T12:22:52.9607592Z TAP version 13
+2026-12-26T12:22:53.0118939Z # (node:5176) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-26T12:22:53.0120003Z # (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-26T12:22:53.0311884Z # Subtest: settings: schema is coherent and bilingual
+2026-12-26T12:22:53.0316680Z ok 1 - settings: schema is coherent and bilingual
+2026-12-26T12:22:53.0317794Z   ---
+2026-12-26T12:22:53.0318322Z   duration_ms: 1.8453
+2026-12-26T12:22:53.0318794Z   type: 'test'
+2026-12-26T12:22:53.0319230Z   ...
+2026-12-26T12:22:53.0321162Z # Subtest: settings: defaults, clamp, select validation, unknown key
+2026-12-26T12:22:53.0322135Z ok 2 - settings: defaults, clamp, select validation, unknown key
+2026-12-26T12:22:53.0324057Z   ---
+2026-12-26T12:22:53.0324566Z   duration_ms: 2.7965
+2026-12-26T12:22:53.0324908Z   type: 'test'
+2026-12-26T12:22:53.0325230Z   ...
+2026-12-26T12:22:53.0325771Z # Subtest: settings: corrupt config falls back to defaults and keeps a backup
+2026-12-26T12:22:53.0327366Z ok 3 - settings: corrupt config falls back to defaults and keeps a backup
+2026-12-26T12:22:53.0328248Z   ---
+2026-12-26T12:22:53.0328850Z   duration_ms: 2.4141
+2026-12-26T12:22:53.0329325Z   type: 'test'
+2026-12-26T12:22:53.0329838Z   ...
+2026-12-26T12:22:53.0330394Z # Subtest: settings: export / import / reset
+2026-12-26T12:22:53.0331007Z ok 4 - settings: export / import / reset
+2026-12-26T12:22:53.0331513Z   ---
+2026-12-26T12:22:53.0331984Z   duration_ms: 3.3306
+2026-12-26T12:22:53.0332449Z   type: 'test'
+2026-12-26T12:22:53.0332856Z   ...
+2026-12-26T12:22:53.0333547Z # Subtest: playlist: parseM3U handles EXTINF, attributes, relative paths, URLs and comments
+2026-12-26T12:22:53.0340481Z ok 5 - playlist: parseM3U handles EXTINF, attributes, relative paths, URLs and comments
+2026-12-26T12:22:53.0341175Z   ---
+2026-12-26T12:22:53.0341625Z   duration_ms: 1.0109
+2026-12-26T12:22:53.0342069Z   type: 'test'
+2026-12-26T12:22:53.0342390Z   ...
+2026-12-26T12:22:53.0898500Z # Subtest: playlist: expandPaths recurses directories, expands m3u, filters non-media and respects max
+2026-12-26T12:22:53.0900272Z ok 6 - playlist: expandPaths recurses directories, expands m3u, filters non-media and respects max
+2026-12-26T12:22:53.0902286Z   ---
+2026-12-26T12:22:53.0902699Z   duration_ms: 18.9147
+2026-12-26T12:22:53.0903038Z   type: 'test'
+2026-12-26T12:22:53.0903381Z   ...
+2026-12-26T12:22:53.0903957Z # Subtest: subtitles: findSidecars matches same-name variants and ranks language/ext priority
+2026-12-26T12:22:53.0905536Z ok 7 - subtitles: findSidecars matches same-name variants and ranks language/ext priority
+2026-12-26T12:22:53.0906350Z   ---
+2026-12-26T12:22:53.0906648Z   duration_ms: 8.3495
+2026-12-26T12:22:53.0907176Z   type: 'test'
+2026-12-26T12:22:53.0907717Z   ...
+2026-12-26T12:22:53.0908489Z # Subtest: subtitles: detectEncoding recognises BOM, UTF-8, UTF-16, GB18030 and Big5
+2026-12-26T12:22:53.0911020Z ok 8 - subtitles: detectEncoding recognises BOM, UTF-8, UTF-16, GB18030 and Big5
+2026-12-26T12:22:53.0911518Z   ---
+2026-12-26T12:22:53.0911744Z   duration_ms: 3.5139
+2026-12-26T12:22:53.0912040Z   type: 'test'
+2026-12-26T12:22:53.0912296Z   ...
+2026-12-26T12:22:53.0912656Z # Subtest: library: helpers classify extensions correctly
+2026-12-26T12:22:53.0913207Z ok 9 - library: helpers classify extensions correctly
+2026-12-26T12:22:53.0913520Z   ---
+2026-12-26T12:22:53.0913705Z   duration_ms: 0.3154
+2026-12-26T12:22:53.0913949Z   type: 'test'
+2026-12-26T12:22:53.0914183Z   ...
+2026-12-26T12:22:53.2947764Z #   [10k perf] {"total":10000,"firstPageMs":1.91,"deepOffsetMs":1.82,"searchMs":8.73,"sortSizeMs":9.4,"countMs":0.46}
+2026-12-26T12:22:53.4600633Z # Subtest: library: scan skips zero-byte/non-media/system folders, removes vanished entries, keeps state
+2026-12-26T12:22:53.4601795Z ok 10 - library: scan skips zero-byte/non-media/system folders, removes vanished entries, keeps state
+2026-12-26T12:22:53.4603195Z   ---
+2026-12-26T12:22:53.4603556Z   duration_ms: 129.4845
+2026-12-26T12:22:53.4604004Z   type: 'test'
+2026-12-26T12:22:53.4604875Z   ...
+2026-12-26T12:22:53.4606039Z # Subtest: library: 10,000 items stay fast for paged queries, search and sorting
+2026-12-26T12:22:53.4607332Z ok 11 - library: 10,000 items stay fast for paged queries, search and sorting
+2026-12-26T12:22:53.4608707Z   ---
+2026-12-26T12:22:53.4609003Z   duration_ms: 266.9743
+2026-12-26T12:22:53.4609343Z   type: 'test'
+2026-12-26T12:22:53.4609694Z   ...
+2026-12-26T12:22:53.4610486Z # Subtest: 媒体库文件损坏：自动备份并重建空库，应用可继续使用
+2026-12-26T12:22:53.4610961Z ok 12 - 媒体库文件损坏：自动备份并重建空库，应用可继续使用
+2026-12-26T12:22:53.4611278Z   ---
+2026-12-26T12:22:53.4611548Z   duration_ms: 3.9726
+2026-12-26T12:22:53.4611855Z   type: 'test'
+2026-12-26T12:22:53.4612145Z   ...
+2026-12-26T12:22:53.4721438Z 1..12
+2026-12-26T12:22:53.4721882Z # tests 12
+2026-12-26T12:22:53.4722257Z # suites 0
+2026-12-26T12:22:53.4722676Z # pass 12
+2026-12-26T12:22:53.4723168Z # fail 0
+2026-12-26T12:22:53.4723597Z # cancelled 0
+2026-12-26T12:22:53.4723933Z # skipped 0
+2026-12-26T12:22:53.4724280Z # todo 0
+2026-12-26T12:22:53.4724660Z # duration_ms 525.0989
+2026-12-26T12:22:53.5505051Z ##[group]Run npm run dist
+2026-12-26T12:22:53.5505581Z [36;1mnpm run dist[0m
+2026-12-26T12:22:53.5562409Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-26T12:22:53.5562802Z env:
+2026-12-26T12:22:53.5563317Z   MPV_RELEASE_URL: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z
+2026-12-26T12:22:53.5563897Z   MPV_ARCHIVE_SHA256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+2026-12-26T12:22:53.5564373Z   MPV_EXE_SHA256: 96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0
+2026-12-26T12:22:53.5564820Z   D3DCOMPILER_SHA256: 4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345
+2026-12-26T12:22:53.5565357Z   ELECTRON_BUILDER_BINARIES_MIRROR: https://registry.npmmirror.com/-/binary/electron-builder-binaries/
+2026-12-26T12:22:53.5565759Z ##[endgroup]
+2026-12-26T12:22:54.1104881Z 
+2026-12-26T12:22:54.1105663Z > aurora-player@1.0.0 dist
+2026-12-26T12:22:54.1107327Z > electron-builder --win nsis --x64
+2026-12-26T12:22:54.1107759Z 
+2026-12-26T12:22:54.7337367Z   • electron-builder  version=26.18.0 os=10.0.26100
+2026-12-26T12:22:54.7340668Z   • Implicit publishing triggered by CI detection. This behavior will be disabled in electron-builder v27. Please use --publish explicitly.
+2026-12-26T12:22:54.7380019Z   • loaded configuration  file=package.json ("build" field)
+2026-12-26T12:22:55.6027643Z   • executing @electron/rebuild  electronVersion=35.7.5 arch=x64 buildFromSource=false workspaceRoot=D:\a\aurora-player\aurora-player projectDir=./ appDir=./
+2026-12-26T12:22:55.6028555Z   • installing native dependencies  arch=x64
+2026-12-26T12:22:55.7885196Z   • completed installing native dependencies
+2026-12-26T12:22:55.7942995Z   • packaging       platform=win32 arch=x64 electron=35.7.5 appOutDir=dist\win-unpacked
+2026-12-26T12:22:55.7952642Z   • using custom unpacked Electron distribution  electronDist=node_modules\electron\dist
+2026-12-26T12:22:55.7953616Z   • copying unpacked Electron  source=D:\a\aurora-player\aurora-player\node_modules\electron\dist destination=D:\a\aurora-player\aurora-player\dist\win-unpacked
+2026-12-26T12:22:55.9127502Z   • searching for node modules  pm=npm searchDir=D:\a\aurora-player\aurora-player
+2026-12-26T12:22:59.1949108Z   • updating asar integrity executable resource  executablePath=dist\win-unpacked\Aurora Player.exe
+2026-12-26T12:22:59.2446792Z   • no code signing certificate configured, signing is skipped  path=dist\win-unpacked\resources\mpv\mpv.exe
+2026-12-26T12:22:59.6063063Z   • no code signing certificate configured, signing is skipped  path=dist\win-unpacked\Aurora Player.exe
+2026-12-26T12:22:59.6182836Z   • building        target=nsis file=dist\AuroraPlayer-Setup-1.0.0-win-x64.exe archs=x64 oneClick=false perMachine=false
+2026-12-26T12:23:00.0041959Z   • downloaded      label=7zip-win-x64.tar.gz progress=100%
+2026-12-26T12:23:38.6278751Z   • downloaded      label=nsis-3.0.4.1.7z progress=100%
+2026-12-26T12:23:40.2403974Z   • no code signing certificate configured, signing is skipped  path=C:\Users\RUNNER~1\AppData\Local\Temp\t-ZediuH\elevate-staging-1\resources\elevate.exe
+2026-12-26T12:23:41.0371984Z   • downloaded      label=nsis-resources-3.4.1.7z progress=100%
+2026-12-26T12:23:43.4746483Z   • no code signing certificate configured, signing is skipped  path=dist\AuroraPlayer-Setup-1.0.0-win-x64.__uninstaller.exe
+2026-12-26T12:23:45.2784181Z   • no code signing certificate configured, signing is skipped  path=dist\AuroraPlayer-Setup-1.0.0-win-x64.exe
+2026-12-26T12:23:45.2786373Z   • building block map  blockMapFile=dist\AuroraPlayer-Setup-1.0.0-win-x64.exe.blockmap
+2026-12-26T12:23:48.9401772Z   ⨯ GitHub Personal Access Token is not set, neither programmatically, nor using env "GH_TOKEN"
+2026-12-26T12:23:48.9920422Z ##[error]Process completed with exit code 1.
+2026-12-26T12:23:49.0162037Z Post job cleanup.
+2026-12-26T12:23:49.1692978Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-26T12:23:49.1970459Z git version 2.56.1.windows.2
+2026-12-26T12:23:49.2023336Z Temporarily overriding HOME='D:\a\_temp\65f358fe-008f-41b0-b279-d36579739088' before making global git config changes
+2026-12-26T12:23:49.2024329Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T12:23:49.2033176Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\aurora-player\aurora-player
+2026-12-26T12:23:49.2368858Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T12:23:49.2676747Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-26T12:23:49.7635527Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T12:23:49.7888088Z http.https://github.com/.extraheader
+2026-12-26T12:23:49.7924317Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-26T12:23:49.8209596Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-26T12:23:50.2703826Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T12:23:50.2992902Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-26T12:23:50.7793609Z Cleaning up orphan processes
+2026-12-26T12:23:50.7874447Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

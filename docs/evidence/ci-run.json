@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-26T20:35:00+08:00",
+  "repository": {
+    "fullName": "fanhongming168/aurora-player",
+    "url": "https://github.com/fanhongming168/aurora-player",
+    "visibility": "public",
+    "defaultBranch": "main",
+    "createdVia": "GitHub REST API（api.github.com）：POST /user/repos 建库；空库先用 Contents API 写入初始 README（ae561db），再以 58 个 blob → tree → commit → 更新 refs/heads/main 推送完整工程快照（本机 git 协议被网络阻断，仅用 REST）"
+  },
+  "workflow": ".github/workflows/ci.yml",
+  "runner": "windows-latest（GitHub 托管标准 runner，非自托管）",
+  "runs": [
+    {
+      "id": 51947058741,
+      "commit": "54d49973c7a48d32ca88eea40eba875e633261f9",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-26T12:22:15Z",
+      "completedAt": "2026-12-26T12:23:52Z",
+      "job": { "id": 160610281248, "name": "test-and-package", "startedAt": "2026-12-26T12:22:18Z", "completedAt": "2026-12-26T12:23:51Z" },
+      "steps": [
+        { "name": "Set up job", "conclusion": "success" },
+        { "name": "Run actions/checkout@v4", "conclusion": "success" },
+        { "name": "Run actions/setup-node@v4", "conclusion": "success" },
+        { "name": "Install dependencies (locked)", "conclusion": "success" },
+        { "name": "Fetch mpv runtime (pinned, checksum-verified)", "conclusion": "success" },
+        { "name": "Syntax check", "conclusion": "success" },
+        { "name": "Unit tests", "conclusion": "success" },
+        { "name": "Package NSIS installer (unsigned)", "conclusion": "failure" },
+        { "name": "Verify installer artifact", "conclusion": "skipped" },
+        { "name": "Run actions/upload-artifact@v4", "conclusion": "skipped" },
+        { "name": "Post Run actions/setup-node@v4", "conclusion": "skipped" },
+        { "name": "Post Run actions/checkout@v4", "conclusion": "success" },
+        { "name": "Complete job", "conclusion": "success" }
+      ],
+      "observedChecks": {
+        "mpvArchiveSha256": "f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a",
+        "mpvExeSha256": "96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0",
+        "d3dcompiler43Sha256": "4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345",
+        "unitTests": { "tests": 12, "pass": 12, "fail": 0 }
+      },
+      "failure": {
+        "step": "Package NSIS installer (unsigned)",
+        "message": "electron-builder 26.18.0 在 CI 环境自动开启隐式发布（日志：Implicit publishing triggered by CI detection. This behavior will be disabled in electron-builder v27. Please use --publish explicitly.），NSIS 安装包与 blockmap 实际已生成，随后发布阶段因未设置 GH_TOKEN 退出：GitHub Personal Access Token is not set, neither programmatically, nor using env \"GH_TOKEN\"（exit code 1）",
+        "log": "docs/evidence/ci-job-160610281248.log"
+      },
+      "resolution": "本地提交 3269c38：package.json 的 dist 脚本改为 electron-builder --win nsis --x64 --publish never；scripts/release.mjs 同步加 --publish never；ci.yml 注释说明"
+    },
+    {
+      "id": 51947428601,
+      "commit": "62db1ef7f630341c7ba61ab004989f53876c7c25",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-26T12:25:36Z",
+      "completedAt": "2026-12-26T12:27:18Z",
+      "job": { "id": 160611439407, "name": "test-and-package", "startedAt": "2026-12-26T12:25:39Z", "completedAt": "2026-12-26T12:27:17Z" },
+      "steps": [
+        { "name": "Set up job", "conclusion": "success" },
+        { "name": "Run actions/checkout@v4", "conclusion": "success" },
+        { "name": "Run actions/setup-node@v4", "conclusion": "success" },
+        { "name": "Install dependencies (locked)", "conclusion": "success" },
+        { "name": "Fetch mpv runtime (pinned, checksum-verified)", "conclusion": "success" },
+        { "name": "Syntax check", "conclusion": "success" },
+        { "name": "Unit tests", "conclusion": "success" },
+        { "name": "Package NSIS installer (unsigned)", "conclusion": "success" },
+        { "name": "Verify installer artifact", "conclusion": "success" },
+        { "name": "Run actions/upload-artifact@v4", "conclusion": "success" },
+        { "name": "Post Run actions/setup-node@v4", "conclusion": "success" },
+        { "name": "Post Run actions/checkout@v4", "conclusion": "success" },
+        { "name": "Complete job", "conclusion": "success" }
+      ],
+      "verifiedOutputs": {
+        "mpvArchiveSha256": "f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a",
+        "mpvExeSha256": "96339a3869bdbaeb4dde87bd38bada73dfdd7ac36a9b8b3139a27d947e5dc1f0",
+        "d3dcompiler43Sha256": "4b074a3976399dc735484f5d43d04b519b7bdee8ac719d9ab8ed6bd4e6be0345",
+        "unitTests": { "tests": 12, "pass": 12, "fail": 0 },
+        "installer": {
+          "name": "AuroraPlayer-Setup-1.0.0-win-x64.exe",
+          "sizeBytes": 130434562,
+          "sha256": "39126c3b7c87d5ad57edd84a151af445d68c9ad1cc4b03d2e2c0e0ad80118bcc"
+        },
+        "appAsarSha256": "db5a3d7e38643dc545e5499f5c122e10db62a0b62c7c4a55c08a9ef651771531",
+        "packagedMpvExeCheck": "Verify installer artifact 步骤对 dist/win-unpacked/resources/mpv/mpv.exe 重新取哈希并与 MPV_EXE_SHA256 比对通过",
+        "uploadedBytesByUploadAction": 130440984
+      },
+      "artifact": {
+        "id": 17910769855,
+        "name": "AuroraPlayer-Setup-win-x64",
+        "sizeBytes": 130440984,
+        "zipSha256": "532288574110e14cbbd4eeb1cf86c66bdda95b954e7e371d6a9c7efcd9bd407d",
+        "createdAt": "2026-12-26T12:27:12Z",
+        "expiresAt": "2027-01-09T12:27:08Z",
+        "contents": ["dist/AuroraPlayer-Setup-1.0.0-win-x64.exe", "dist/INSTALLER_SHA256.txt"]
+      },
+      "log": "docs/evidence/ci-job-160611439407.log",
+      "notes": "artifact 的 zip 本体（130 MB）因本机到 GitHub 制品下载链路带宽仅约 13–35 KB/s 未下载复核，其 zip SHA-256 与大小取自 Actions 日志与 REST API 元数据；安装包 SHA-256 取自 Verify installer artifact 步骤输出。托管 runner 无桌面会话与本地合成片源，E2E、安装/卸载/性能基准不在 CI 中执行。"
+    }
+  ],
+  "comparisonWithLocalDeliveryBuild3": {
+    "localInstallerSha256": "05edd8fb7b47c2b19ff3ef504d85a9aec467890253e1317a252f9bce0e60718e",
+    "localInstallerSizeBytes": 130434148,
+    "localAppAsarSha256": "213e4fd01905f30d43e7cbdb527cc8f0b5e54510f8dfdf67b6c2e18ed827df96",
+    "ciInstallerSha256": "39126c3b7c87d5ad57edd84a151af445d68c9ad1cc4b03d2e2c0e0ad80118bcc",
+    "ciInstallerSizeBytes": 130434562,
+    "ciAppAsarSha256": "db5a3d7e38643dc545e5499f5c122e10db62a0b62c7c4a55c08a9ef651771531",
+    "explanation": "字节不同的原因：(1) CI 提交比本地交付构建 #3 多了 dist 脚本的 --publish never（package.json 文本变化被打进 app.asar，故 app.asar 哈希不同；asar 体积差 414 字节量级）；(2) electron-builder/NSIS 打包写入构建环境相关元数据（临时路径、时间戳、7z 压缩流）。两边的 mpv 运行时（mpv.exe、d3dcompiler_43.dll）与 d3dcompiler 三项哈希完全一致，源码除该参数外一致。"
+  }
+}

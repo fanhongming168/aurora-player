@@ -38,7 +38,7 @@
 | 英文界面 100% 覆盖 | 主要界面与设置项已双语（E2E 验证切换生效），个别运行期错误/日志文本仍为中文 |
 | 90°/270° 旋转状态下的比例裁剪 | 裁剪矩形按“先旋转后的显示方向”换算回源画面坐标（算法已实现并有单点计算核对），E2E 只验证了未旋转场景 |
 | “上次运行产生新崩溃转储”的启动提示 | 逻辑为 `app:info` 返回 `crashNew`，渲染层弹一次提示；本次未人为制造真实转储（`crash\reports\*.dmp`）做端到端断言，仅代码核对；诊断导出与转储清单读取已实测（E2E DIAG-01） |
-| GitHub Actions 工作流实跑 | `.github/workflows/ci.yml` 已提供，但交付环境无 GitHub 仓库/Actions，未在真实 CI 运行；`npm run release` 各步骤已在本地分别实测 |
+| GitHub Actions（托管 runner） | 已在真实仓库实跑通过：`fanhongming168/aurora-player`（public），run 51947428601（`windows-latest`，2026-12-26，提交 `62db1ef`）：依赖安装、mpv 运行时三项 SHA-256 校验、语法检查、12 项单测、NSIS 打包、产物校验与 artifact 上传全部成功。限制：托管 runner 无桌面会话与合成片源，**57 项 E2E、安装/卸载/重装与性能基准不在 CI 中运行**（需自托管 Windows runner，workflow 内已留注释）；CI 构建的安装包（`39126c3b…8bcc`，130,434,562 字节）与本地交付包（`05edd8fb…718e`，130,434,148 字节）因打包输入（`--publish never`）与时间戳不同而字节不同，详见 `docs\TEST_REPORT.md` §6.8。`npm run release` 各步骤已在本地分别实测 |
 
 ## 2.1 依赖安全与版本支持（已披露）
 

@@ -138,5 +138,5 @@
 | `src/preload.js` | contextBridge API |
 | `src/renderer/*` | 界面与交互 |
 | `scripts/*` | 图标生成（Pillow 原创绘制）、合成片源与基准片源生成（FFmpeg）、`release.mjs` 一条命令发布流水线 |
-| `.github/workflows/ci.yml` | CI：语法检查 → 单元测试 → 打包安装包并校验哈希（未在真实 Actions 实跑） |
+| `.github/workflows/ci.yml` | CI：依赖安装 → 下载并三重校验 mpv 运行时 → 语法检查 → 单元测试 → 打包 NSIS 安装包（`--publish never`）→ 校验安装包/app.asar 哈希并上传 artifact；已在真实 Actions 实跑通过（`fanhongming168/aurora-player`，run 51947428601） |
 | `tests/*` | 单元、CDP 客户端、端到端（57 项）、格式矩阵、性能基准 |

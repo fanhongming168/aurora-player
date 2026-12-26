@@ -89,7 +89,7 @@ npm run release -- --no-e2e                 # 一条命令：语法检查→单�
 
 > 本机 shell 若预置了 `ELECTRON_RUN_AS_NODE=1`，启动 Electron 前需先清除该变量。
 > 打包时可设 `ELECTRON_BUILDER_BINARIES_MIRROR=https://registry.npmmirror.com/-/binary/electron-builder-binaries/` 以在无法直连 GitHub 的网络中下载 NSIS 工具链。
-> CI 配置见 `.github\workflows\ci.yml`（语法检查 → 单元测试 → 打包），已在仓库提供但未在真实 GitHub Actions 环境执行（见 `docs\TEST_REPORT.md` §9）。
+> CI 配置见 `.github\workflows\ci.yml`（依赖安装 → 下载并校验 mpv 运行时 → 语法检查 → 单元测试 → 打包 NSIS 安装包 → 校验产物哈希并上传 artifact）。**已在真实 GitHub Actions 实跑通过**：<https://github.com/fanhongming168/aurora-player>（托管 `windows-latest` runner，2026-12-26，run 51947428601；`--publish never` 避免 electron-builder 26 在 CI 中隐式发布），详见 `docs\TEST_REPORT.md` §6.8。
 
 ## 安全与隐私
 

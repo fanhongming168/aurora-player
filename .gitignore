@@ -11,3 +11,5 @@ vendor/mpv/
 # 本地运行与测试产物
 *.log
 tmp/
+# 证据目录中的日志属于交付证据，不受 *.log 忽略规则影响（如 docs/evidence/unit-test.log、CI 作业日志）
+!docs/evidence/*.log

@@ -26,7 +26,7 @@
 - 英文界面切换修复；控制坞按钮点击区统一 ≥ 40px。
 - **画面裁剪与填充**：画面菜单新增“裁剪为比例”6 项（含 21:9）与“填充（裁边铺满窗口）”；主进程新增 `video-crop`/`panscan` 属性白名单与格式校验，切文件自动复位（E2E VID-05）。
 - **诊断导出与崩溃提示**：关于页新增“导出诊断信息”（配置 + 崩溃转储清单 + 主日志 400 行 + mpv 日志 200 行，仅本地保存）；启动时发现新增崩溃转储会提示一次（E2E DIAG-01）。
-- **工程流水线**：新增 `scripts/release.mjs`（`npm run release`）、`.github/workflows/ci.yml`；依赖漏洞审计结果如实写入 `docs/TEST_REPORT.md` 与 `docs/SBOM.md`（运行期生产依赖 0 条，构建期工具链 10 条公告已披露）。
+- **工程流水线**：新增 `scripts/release.mjs`（`npm run release`）、`.github/workflows/ci.yml`；CI 已于 2026-12-26 在真实 GitHub Actions 实跑通过（`fanhongming168/aurora-player`，run 51947428601，托管 `windows-latest`）；首次运行暴露的 electron-builder 26 隐式发布问题已用 `--publish never` 修复（run 51947058741 → 修复后 run 51947428601 全绿）；依赖漏洞审计结果如实写入 `docs/TEST_REPORT.md` 与 `docs/SBOM.md`（运行期生产依赖 0 条，构建期工具链 10 条公告已披露）。
 
 ## 安装
 
